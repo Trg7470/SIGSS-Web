@@ -1,10 +1,3 @@
-// ==================================================
-// Formulario de paciente (alta / edición) — lógica
-// compartida entre pacientes.js (listado) y
-// expediente.js (ficha del paciente), para no duplicar
-// catálogos, endpoints ni la definición del formulario.
-// ==================================================
-
 import {
     mensaje_por_estado,
     obtener_mensaje_error,
@@ -21,14 +14,16 @@ function opciones_catalogo(lista, campo_valor, formatear_texto) {
     }));
 }
 
-/** Etiqueta legible de un valor de catálogo (p. ej. Sexo -> "F | Femenino"). */
+
 export function etiqueta_catalogo(lista, campo_id, valor) {
     const encontrado = (lista || []).find(item => item[campo_id] === valor);
     return encontrado ? encontrado.Nombre : "—";
 }
 
 export async function cargar_catalogos_pacientes() {
-    const response = await fetch(`${BASE_API}/data/catalogos.json`);
+    const response = await fetch(`${BASE_API}/data/catalogos.json`, {
+        credentials: "include"
+    });
 
     if (!response.ok) {
         const mensaje = await obtener_mensaje_error(response, "No fue posible cargar los catálogos estáticos.");
@@ -39,7 +34,9 @@ export async function cargar_catalogos_pacientes() {
 }
 
 export async function obtener_paciente(id_paciente) {
-    const response = await fetch(`${BASE_API}/pacientes/${id_paciente}`);
+    const response = await fetch(`${BASE_API}/pacientes/${id_paciente}`, {
+        credentials: "include"
+    });
 
     if (!response.ok) {
         const mensaje = await obtener_mensaje_error(response);
@@ -74,6 +71,7 @@ async function guardar_paciente(datos, id_paciente) {
     const response = await fetch(url, {
         method: metodo,
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify(cuerpo)
     });
 
@@ -86,15 +84,7 @@ async function guardar_paciente(datos, id_paciente) {
     return resultado;
 }
 
-/**
- * Abre el modal de alta/edición de paciente (window.modal_manager).
- * - id_paciente: null para alta, Id_Paciente para edición.
- * - paciente: datos actuales (solo aplica en edición).
- * - catalogos_json: catálogos ya cargados (sexo_biologico, migrante).
- * - al_guardar(resultado): callback opcional tras guardar con éxito,
- *   para que cada pantalla decida cómo refrescarse (listar_pacientes,
- *   recargar el expediente, etc.).
- */
+
 export function abrir_formulario_paciente(id_paciente, paciente, catalogos_json, al_guardar) {
     window.modal_manager.mostrar({
         titulo: id_paciente ? "Editar paciente" : "Nuevo paciente",

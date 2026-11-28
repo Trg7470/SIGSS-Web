@@ -18,18 +18,10 @@ const API = "http://localhost:3000";
 let catalogosCargados = false;
 let Paciente;
 
-// Se activa en cuanto el usuario edita algo del formulario (no se activa
-// con los autollenados por JS de cargar_datos/el modal de búsqueda, ya que
-// asignar .value por código no dispara "input"/"change"). Sirve para saber
-// si de verdad hay información capturada antes de advertir al salir.
+
 let formulario_modificado = false;
 
-// Servicios correspondientes a Detecciones (coincide con el listado oficial
-// del instructivo SINBA-SIS-DET-P, el mismo que usa Consulta Externa). El
-// catálogo Cat_Servicios es compartido por todo el sistema, así que trae
-// servicios que no aplican aquí (Odontología, Homeopatía, Acupuntura,
-// Nutrición, Optometría, Medicina Familiar, Oncología Pediátrica...); se
-// filtra para mostrar solo estas claves.
+
 const CLAVES_SERVICIO_DETECCIONES = [
     1, 2, 3, 4, 5, 7, 8, 9, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23,
     25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
@@ -37,9 +29,7 @@ const CLAVES_SERVICIO_DETECCIONES = [
     61, 62, 70, 88
 ];
 
-/* =========================================================
-   1. INICIALIZACIÓN
-   ========================================================= */
+
 
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
@@ -63,12 +53,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     seleccionar_paciente();
 });
 
-/* =========================================================
-   CONFIRMAR SALIDA DEL FORMULARIO (MENÚ DE NAVEGACIÓN)
-   ========================================================= */
 
-// Marca el formulario como modificado con cualquier edición real del
-// usuario dentro de #contenedor-modulos (inputs, selects, checkboxes).
+
+
 function configurar_deteccion_cambios() {
     const contenedor = document.getElementById("contenedor-modulos");
 
@@ -80,10 +67,7 @@ function configurar_deteccion_cambios() {
     contenedor.addEventListener("change", marcar);
 }
 
-// El logotipo (que funciona como "Inicio") y los enlaces del menú principal
-// (#menu-principal, armado por dashboard.js con los módulos) llevan al
-// usuario fuera de este formulario. Si ya capturó algo, se le avisa que no
-// se puede deshacer antes de dejarlo salir.
+
 function configurar_confirmacion_salida() {
     document.addEventListener("click", async evento => {
         const enlace = evento.target.closest(
@@ -112,14 +96,9 @@ function configurar_confirmacion_salida() {
     });
 }
 
-/* =========================================================
-   CANCELAR BÚSQUEDA DE PACIENTE (MODAL)
-   ========================================================= */
 
-// Esta página solo usa el modal_generico para la búsqueda de paciente, así
-// que aquí es seguro interceptar el botón "Cancelar" del pie para pedir
-// confirmación antes de cerrarlo. La "x" del encabezado, ESC y el clic en
-// el fondo oscuro se dejan con su comportamiento normal.
+
+
 function configurar_cancelar_busqueda_paciente() {
     const boton_cancelar = document.querySelector(
         '#modal_generico .modal-sigss-footer [data-dismiss="modal"]'
@@ -148,9 +127,7 @@ function configurar_cancelar_busqueda_paciente() {
     });
 }
 
-/* =========================================================
-   2. BÚSQUEDA DE PACIENTES
-   ========================================================= */
+
 
 function seleccionar_paciente() {
     window.modal_manager.mostrar({
@@ -217,6 +194,7 @@ function seleccionar_paciente() {
                     headers: {
                         "Content-Type": "application/json"
                     },
+                    credentials: "include",
                     body: JSON.stringify({
                         criterios: {
                             Curp: curp || null,
@@ -249,9 +227,7 @@ function seleccionar_paciente() {
                     throw new Error("El servidor no devolvió los datos del paciente.");
                 }
 
-                // Se rellena el propio modal con los datos encontrados (nombre,
-                // apellidos y CURP) antes de avisar, para que se vea que el
-                // paciente corresponde a lo que se buscó.
+
                 window.modal_manager.establecer_valor("paciente_curp", Paciente.Curp);
                 window.modal_manager.establecer_valor("paciente_nombre", Paciente.Nombre);
                 window.modal_manager.establecer_valor("paciente_apellido_paterno", Paciente.Apellido_Paterno);
@@ -284,11 +260,9 @@ function seleccionar_paciente() {
     });
 }
 
-/* =========================================================
-   3. CÁLCULO DE EDAD
-   ========================================================= */
 
-// Nueva lógica: obtiene la fecha de nacimiento de la CURP.
+
+
 function obtener_fecha_nacimiento_curp(curp) {
     const coincidencia = curp?.toUpperCase().match(/^[A-Z]{4}(\d{2})(\d{2})(\d{2})[HM]/);
 
@@ -345,9 +319,7 @@ function calcular_edad(fecha_nacimiento, fecha_consulta) {
         : { edad: Math.floor(meses / 12), clave: "A" };
 }
 
-// Prefiere la fecha de nacimiento que ya trae el registro del paciente; solo
-// cae a derivarla de la CURP si el backend no la mandó (más confiable que
-// depender únicamente de la CURP, que puede ser genérica o extranjera).
+
 function obtener_nacimiento_paciente() {
     if (Paciente?.Fecha_Nacimiento) {
         return new Date(`${String(Paciente.Fecha_Nacimiento).slice(0, 10)}T00:00:00`);
@@ -356,7 +328,7 @@ function obtener_nacimiento_paciente() {
     return obtener_fecha_nacimiento_curp((Paciente?.Curp || "").trim());
 }
 
-// Rellena los campos automáticamente o permite capturarlos manualmente.
+
 function actualizar_edad() {
     const campo_edad = document.getElementById("edad");
     const campo_clave = document.getElementById("clave-edad");
@@ -397,7 +369,7 @@ function actualizar_edad() {
     campo_clave.disabled = true;
 }
 
-// Valida la edad antes de registrar la consulta.
+
 function validar_edad() {
     const campo_edad = document.getElementById("edad");
     const campo_clave = document.getElementById("clave-edad");
@@ -462,13 +434,9 @@ function clave_edad_letra() {
         ?.textContent.split("|")[0].trim();
 }
 
-/* =========================================================
-   4. UTILIDADES
-   ========================================================= */
 
-// Resalta en rojo el campo que falló la validación y hace scroll hasta él
-// (con el formulario tan largo, el popup dice qué falta pero no dónde
-// está). El resaltado se quita solo en cuanto el usuario lo toca.
+
+
 function resaltar_campo(id) {
     const campo = document.getElementById(id);
 
@@ -520,10 +488,7 @@ function validar_contadores() {
     return true;
 }
 
-// Campos decimales no negativos (la razón VEF1/CVF y el LIN de
-// espirometría; ambos van en DECIMAL(4,3) en la BD, ver
-// migracion_espirometria.sql). A diferencia de [data-contador], aquí sí
-// se permiten decimales.
+
 const CAMPOS_DECIMAL = () => [...document.querySelectorAll("[data-decimal]")];
 
 function validar_decimales() {
@@ -550,15 +515,9 @@ function validar_decimales() {
     return true;
 }
 
-/* =========================================================
-   5. VALIDACIÓN DEL BLOQUE ITS
-   ========================================================= */
 
-// El bloque ITS es "todo o nada": si se capturó algo en él, el schema exige
-// el grupo poblacional y los 6 resultados (Tipo_Prueba es el único opcional,
-// y solo aplica para sífilis/A539). Devuelve null si el bloque está vacío
-// (no se registra), el objeto completo si está correctamente lleno, o
-// bloquea el registro con un mensaje si está incompleto.
+
+
 const CAMPOS_ITS_OBLIGATORIOS = [
     "its-grupo-poblacional",
     "its-resultado-b24x",
@@ -611,9 +570,7 @@ function validar_bloque_its() {
     };
 }
 
-/* =========================================================
-   6. VALIDACIÓN GENERAL DE LA CONSULTA
-   ========================================================= */
+
 
 function validar_consulta() {
     if (!Paciente?.Id_Paciente || !Usuario?.Id_Prestador || !Usuario?.Id_Unidad) {
@@ -659,9 +616,7 @@ function validar_consulta() {
 
 document.getElementById("fecha-atencion").addEventListener("change", actualizar_edad);
 
-/* =========================================================
-   7. CARGA DE DATOS Y CATÁLOGOS
-   ========================================================= */
+
 
 async function cargar_datos() {
     try {
@@ -686,7 +641,9 @@ async function cargar_datos() {
             return true;
         }
 
-        const response = await fetch(`${API}/api/catalogos/`);
+        const response = await fetch(`${API}/api/catalogos/`, {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             const mensaje = await obtener_mensaje_error(response, "No fue posible obtener la lista de catálogos.");
@@ -702,7 +659,9 @@ async function cargar_datos() {
         const result = await response.json();
         const catalogos = result.catalogos;
 
-        const response_j = await fetch(`${API}/api/data/catalogos.json`);
+        const response_j = await fetch(`${API}/api/data/catalogos.json`, {
+            credentials: "include"
+        });
 
         if (!response_j.ok) {
             const mensaje = await obtener_mensaje_error(response_j, "No fue posible cargar los catálogos estáticos.");
@@ -723,10 +682,7 @@ async function cargar_datos() {
         llenar_select("sexo", catalogos_json.sexo_biologico, "Id_Cat_Sexo_Biologico", opcion, placeholder, true);
         llenar_select("migrante", catalogos_json.migrante, "Id_Cat_Migrante", opcion, placeholder, true);
 
-        // Sexo del Cuidador (bloque "Detecciones y Revaloraciones 60+"):
-        // corresponde a la pregunta 3 SEXO BIOLÓGICO (1.Hombre, 2.Mujer,
-        // 3.Intersexual), el mismo catálogo que el sexo del paciente, no una
-        // lista aparte de solo 2 opciones.
+
         llenar_select("cuidador-sexo", catalogos_json.sexo_biologico, "Id_Cat_Sexo_Biologico", opcion, placeholder, true);
 
         const discapacidades = catalogos.discapacidades || [];
@@ -737,11 +693,7 @@ async function cargar_datos() {
 
         llenar_select("its-grupo-poblacional", catalogos.grupos_its, "Id_Cat_Grupos_Its", opcion, placeholder, true);
 
-        // Las 7 ITS (B24X, A539, Gonorrea, Hepatitis B, Herpes, Chlamydia,
-        // VPH) usan el mismo catálogo completo de "referencia 10.
-        // RESULTADO ITS (en el año)" (confirmado con Ileana). Solo A539
-        // lleva, además, el campo aparte "its-tipo-prueba" (pregunta 15:
-        // Treponémica/No treponémica), que no aplica a las demás.
+
         const resultados_its = catalogos.resultados_its || [];
         ["its-resultado-b24x", "its-resultado-a539", "its-resultado-gonorrea", "its-resultado-hepatitis-b", "its-resultado-herpes", "its-resultado-chlamydia", "its-resultado-vph"]
             .forEach(id => llenar_select(id, resultados_its, "Id_Cat_Resultados_ITS", opcion, placeholder, true));
@@ -769,9 +721,7 @@ async function cargar_datos() {
     }
 }
 
-/* =========================================================
-   8. REGISTRO DE LA CONSULTA
-   ========================================================= */
+
 
 async function registrar_consulta() {
     if (!validar_consulta()) return;
@@ -822,7 +772,7 @@ async function registrar_consulta() {
         promocion_salud: {
             Presenta_Cartilla: verificar_nulo("presenta-cartilla"),
         },
-        // Campos directos de Consulta_Detecciones (partes 1 y 2).
+
         detecciones: {
             Tiras_Utilizadas: leer_contador("tiras-utilizadas"),
             Prueba_Rapida_HCG: verificar_nulo("prueba-rapida-hcg"),
@@ -840,16 +790,13 @@ async function registrar_consulta() {
             Probable_TB_Estudio: verificar_nulo("probable-tb-estudio"),
             Cancer_Cervicouterino_Realizado: verificar_nulo("cancer-cervicouterino-realizado"),
             Cancer_Cervicouterino_Resultado: verificar_nulo("cancer-cervicouterino-resultado"),
-            // El formato oficial (SINBA-SIS-DET-P) solo trae UNA casilla
-            // "VEF1/CVF": la razón entre ambos valores, no dos campos
-            // separados. Se captura como un solo decimal.
-            Espirometria_VEF1_CVF: verificar_nulo("espirometria-vef1-cvf"),
+
+            Espirometria_VEF1: verificar_nulo("espirometria-vef1"),
+            Espirometria_CVF: verificar_nulo("espirometria-cvf"),
             Espirometria_LIN: verificar_nulo("espirometria-lin"),
             Cat_Espirometria_Resultados_Id_Cat_Espirometria_Resultados: verificar_nulo("espirometria-resultado"),
         },
-        // Bloque opcional "Detecciones y Revaloraciones 60+": solo se envía
-        // si el prestador capturó al menos un dato de este bloque; el
-        // servicio decide con Utils.tiene_datos() si lo registra o no.
+
         detecciones_revaloraciones: {
             Ha_Olvidado: verificar_nulo("ha-olvidado"),
             Alteracion_Memoria: verificar_nulo("alteracion-memoria"),
@@ -864,13 +811,12 @@ async function registrar_consulta() {
             Evaluacion_ABVD: verificar_nulo("evaluacion-abvd"),
             Actividades_Instrumentales: verificar_nulo("actividades-instrumentales"),
             Evaluacion_AIVD: verificar_nulo("evaluacion-aivd"),
-            // Sobrecarga_Cuidador ya no existe como columna en la BD (se
-            // eliminó); no se captura ni se envía.
+
             Grupo_Edad: verificar_nulo("cuidador-grupo-edad"),
             Sexo: verificar_nulo("cuidador-sexo"),
             Resultado: verificar_nulo("cuidador-resultado"),
         },
-        // Bloque opcional "Enfermedades Cardiometabólicas" (20 años y más).
+
         enfermedades_cardiometabolicas: {
             Diabetes_Mellitus: verificar_nulo("cardio-diabetes"),
             Hipertension_Arterial_Sistemica: verificar_nulo("cardio-hipertension"),
@@ -878,7 +824,7 @@ async function registrar_consulta() {
             Dislipidemias: verificar_nulo("cardio-dislipidemias"),
             Enfermedad_Renal_Cronica: verificar_nulo("cardio-renal-cronica"),
         },
-        // Bloque opcional "Consumo de Sustancias Psicoactivas".
+
         consumo_sustancias_psicoactivas: {
             Alcohol: verificar_nulo("consumo-alcohol"),
             Tabaco: verificar_nulo("consumo-tabaco"),
@@ -891,7 +837,7 @@ async function registrar_consulta() {
             Tranquilizantes: verificar_nulo("consumo-tranquilizantes"),
             Otras_Sustancias: verificar_nulo("consumo-otras-sustancias"),
         },
-        // Bloque opcional "ITS" (todo o nada; null si no se capturó nada).
+
         its: bloque_its.its
     };
 
@@ -901,6 +847,7 @@ async function registrar_consulta() {
             headers: {
                 "Content-Type": "application/json"
             },
+            credentials: "include",
             body: JSON.stringify(data)
         });
 
@@ -933,9 +880,7 @@ async function registrar_consulta() {
     }
 }
 
-/* =========================================================
-   9. LIMPIAR FORMULARIO
-   ========================================================= */
+
 
 function limpiar_formulario() {
     const contenedor = document.getElementById("contenedor-modulos");
@@ -954,9 +899,7 @@ function limpiar_formulario() {
     actualizar_edad();
 }
 
-/* =========================================================
-   10. EVENTOS
-   ========================================================= */
+
 
 const boton_registrar = document.getElementById("guardar-datos");
 

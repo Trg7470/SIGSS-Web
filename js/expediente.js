@@ -16,8 +16,10 @@ const FECHA_INICIAL_HISTORIAL = "2000-01-01";
 const LIMITE_HISTORIAL = 1000;
 
 const etiquetas_modulo = {
-    consulta_externa: "Consulta externa"
-    // planificacion_familiar y salud_bucal se agregan cuando existan.
+    consulta_externa: "Consulta externa",
+    salud_bucal: "Salud bucal",
+    planificacion_familiar: "Planificación familiar",
+    detecciones: "Detecciones"
 };
 
 const parametros = new URLSearchParams(window.location.search);
@@ -29,8 +31,13 @@ let historial_completo = [];
 let filtro_modulo_activo = "todos";
 
 document.addEventListener("DOMContentLoaded", async () => {
+
+    document.getElementById("titulo-bienvenida").textContent = "Expediente del paciente";
+    document.getElementById("descripcion-bienvenida").textContent =
+        "Historial clínico, datos generales y notas médicas.";
+
     if (!id_paciente) {
-        // Sin id en la URL no hay nada que mostrar; regresa al listado.
+
         window.location.href = "pacientes.html";
         return;
     }
@@ -46,7 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     cargar_expediente();
 });
 
-// ======================= CATÁLOGOS =======================
+
 
 async function cargar_catalogos() {
     try {
@@ -66,7 +73,7 @@ async function cargar_catalogos() {
     }
 }
 
-// ======================= CARGA DEL EXPEDIENTE =======================
+
 
 async function cargar_expediente() {
     mostrarPopup({
@@ -80,8 +87,23 @@ async function cargar_expediente() {
         const paciente = await obtener_paciente(id_paciente);
         paciente_actual = paciente;
 
-        const historial = await obtener_historial_consulta_externa(paciente.Curp);
-        historial_completo = historial;
+        const [
+            historial_consulta_externa,
+            historial_salud_bucal,
+            historial_planificacion_familiar,
+            historial_detecciones
+        ] = await Promise.all([
+            obtener_historial_consulta_externa(paciente.Curp),
+            obtener_historial_salud_bucal(paciente.Curp),
+            obtener_historial_planificacion_familiar(paciente.Curp),
+            obtener_historial_detecciones(paciente.Curp)
+        ]);
+        historial_completo = ordenar_historial_por_fecha([
+            ...historial_consulta_externa,
+            ...historial_salud_bucal,
+            ...historial_planificacion_familiar,
+            ...historial_detecciones
+        ]);
 
         pintar_resumen_paciente(paciente, historial_completo);
         pintar_datos_generales(paciente);
@@ -102,11 +124,17 @@ async function cargar_expediente() {
     }
 }
 
-// --------------------------------------------------
-// Historial (consulta externa) y nota médica por consulta
-// --------------------------------------------------
 
-async function obtener_historial_consulta_externa(curp) {
+
+
+const RUTAS_HISTORIAL_MODULO = {
+    consulta_externa: "consulta-externa",
+    salud_bucal: "salud-bucal",
+    planificacion_familiar: "planificacion-familiar",
+    detecciones: "detecciones"
+};
+
+async function obtener_historial_modulo(modulo, curp) {
     if (!curp) return [];
 
     const parametros_historial = new URLSearchParams({
@@ -117,24 +145,49 @@ async function obtener_historial_consulta_externa(curp) {
         limite: String(LIMITE_HISTORIAL)
     });
 
-    const response = await fetch(`${BASE_API}/modules/consulta-externa/historial?${parametros_historial.toString()}`);
-    if (!response.ok) throw new Error("No se pudo obtener el historial de consulta externa.");
+    const ruta_modulo = RUTAS_HISTORIAL_MODULO[modulo];
+    const response = await fetch(`${BASE_API}/modules/${ruta_modulo}/historial?${parametros_historial.toString()}`, {
+        credentials: "include"
+    });
+    if (!response.ok) throw new Error(`No se pudo obtener el historial de ${etiquetas_modulo[modulo] ?? modulo}.`);
 
     const datos = await response.json();
-    return (datos.registros || []).map((registro) => ({ ...registro, modulo: "consulta_externa" }));
+    return (datos.registros || []).map((registro) => ({ ...registro, modulo }));
+}
+
+function obtener_historial_consulta_externa(curp) {
+    return obtener_historial_modulo("consulta_externa", curp);
+}
+
+function obtener_historial_salud_bucal(curp) {
+    return obtener_historial_modulo("salud_bucal", curp);
+}
+
+function obtener_historial_planificacion_familiar(curp) {
+    return obtener_historial_modulo("planificacion_familiar", curp);
+}
+
+function obtener_historial_detecciones(curp) {
+    return obtener_historial_modulo("detecciones", curp);
 }
 
 async function obtener_nota_medica(id_consulta) {
-    const response = await fetch(`${BASE_API}/modules/nota-medica/historial/${encodeURIComponent(id_consulta)}`);
+    const response = await fetch(`${BASE_API}/modules/nota-medica/historial/${encodeURIComponent(id_consulta)}`, {
+        credentials: "include"
+    });
     if (!response.ok) throw new Error("No se pudo obtener la nota médica.");
     return response.json();
+}
+
+function ordenar_historial_por_fecha(historial) {
+    return [...historial].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 }
 
 function hoy_iso() {
     return new Date().toISOString().slice(0, 10);
 }
 
-// ======================= RESUMEN DEL PACIENTE =======================
+
 
 function pintar_resumen_paciente(paciente, historial) {
     const nombre_completo = `${paciente.Nombre} ${paciente.Apellido_Paterno} ${paciente.Apellido_Materno}`.trim();
@@ -173,7 +226,7 @@ function calcular_edad(fecha_nacimiento) {
     return `${edad} años`;
 }
 
-// ======================= PESTAÑA: DATOS GENERALES =======================
+
 
 function pintar_datos_generales(paciente) {
     const nombre_completo = `${paciente.Nombre} ${paciente.Apellido_Paterno} ${paciente.Apellido_Materno}`.trim();
@@ -195,13 +248,12 @@ function pintar_datos_generales(paciente) {
 
 function abrir_edicion_paciente() {
     abrir_formulario_paciente(id_paciente, paciente_actual, catalogos_json, async () => {
-        // Tras guardar, recarga el expediente para reflejar los cambios
-        // en el resumen y en la pestaña de Datos generales.
+
         await cargar_expediente();
     });
 }
 
-// ======================= PESTAÑA: HISTORIAL CLÍNICO =======================
+
 
 function inicializar_filtros_modulo() {
     const chips = document.querySelectorAll("#contenedor-filtros-modulo .hc-chip-modulo");
@@ -228,7 +280,7 @@ function pintar_historial(historial) {
         <td>${formatear_fecha(registro.fecha)}</td>
         <td>
           <span class="hc-modulo-celda">
-            <span class="hc-modulo-punto" style="background:#2563eb"></span>
+            <span class="hc-modulo-punto hc-modulo-punto--${registro.modulo}"></span>
             ${etiquetas_modulo[registro.modulo] ?? registro.modulo}
           </span>
         </td>
@@ -242,10 +294,7 @@ function formatear_fecha(fecha) {
     return new Date(fecha).toLocaleDateString("es-MX");
 }
 
-// ======================= PESTAÑA: NOTAS MÉDICAS =======================
-// Se derivan del mismo historial: cualquier consulta con id_nota_medica.
-// El detalle (vista_nota_medica) se carga al abrir cada tarjeta, no de
-// entrada, para no pedir N notas si el paciente tiene muchas consultas.
+
 
 const CAMPOS_NOTA_MEDICA = [
     ["motivo_consulta", "Motivo de consulta"],

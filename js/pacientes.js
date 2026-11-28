@@ -17,8 +17,7 @@ const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
 const BASE_API = "http://localhost:3000/api";
 const LIMITE_POR_PAGINA = 10;
 
-// Catálogos estáticos (sexo_biologico, migrante) para los selects del
-// formulario; se cargan una sola vez al entrar a la página.
+
 let catalogos_json = null;
 
 let paginador = null;
@@ -59,13 +58,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     paginador = crear_paginador((nueva_pagina) => listar_pacientes(nueva_pagina));
 
-    const catalogos_cargados = await cargar_catalogos(); // eslint-disable-line no-use-before-define
+    const catalogos_cargados = await cargar_catalogos();
     if (!catalogos_cargados) return;
 
     listar_pacientes(1);
 });
 
-// ======================= CATÁLOGOS =======================
+
 
 async function cargar_catalogos() {
     try {
@@ -85,7 +84,7 @@ async function cargar_catalogos() {
     }
 }
 
-// ======================= BÚSQUEDA / LISTADO =======================
+
 
 async function listar_pacientes(pagina = 1) {
     const busqueda = document.getElementById("filtro-busqueda-pacientes").value.trim();
@@ -104,7 +103,9 @@ async function listar_pacientes(pagina = 1) {
     if (busqueda) parametros.set("busqueda", busqueda);
 
     try {
-        const response = await fetch(`${BASE_API}/pacientes/listar?${parametros.toString()}`);
+        const response = await fetch(`${BASE_API}/pacientes/listar?${parametros.toString()}`, {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             const mensaje = await obtener_mensaje_error(response);
@@ -128,7 +129,7 @@ async function listar_pacientes(pagina = 1) {
     }
 }
 
-// ======================= RENDER DE LA TABLA =======================
+
 
 function obtener_cuerpo_tabla() {
     return document.getElementById("cuerpo-tabla-pacientes");
@@ -154,8 +155,7 @@ function construir_fila(paciente) {
     const celda_acciones = document.createElement("td");
     celda_acciones.className = "text-center";
 
-    // Ver expediente: lleva a la ficha completa del paciente
-    // (historial clínico, datos generales y notas médicas).
+
     const enlace_expediente = document.createElement("a");
     enlace_expediente.href = `expediente.html?id=${encodeURIComponent(paciente.Id_Paciente)}`;
     enlace_expediente.className = "btn btn-sm btn-outline-primary mr-1";
@@ -193,11 +193,8 @@ function pintar_resultados(datos) {
 }
 
 function manejar_click_tabla(evento) {
-    // La acción de "ver expediente" ya es un <a href>, no necesita manejador.
-    // Este listener queda disponible para futuras acciones por delegación.
-}
 
-// ======================= ALTA (el detalle/edición vive en expediente.html) =======================
+}
 
 function abrir_formulario_paciente_pagina() {
     abrir_formulario_paciente(null, null, catalogos_json, () => listar_pacientes(1));

@@ -103,6 +103,7 @@
 .hc-badge-modulo--planificacion_familiar::before { background: #7c3aed; }
 .hc-badge-modulo--salud_bucal::before { background: #0d9488; }
 .hc-badge-modulo--salud_nino::before { background: #ea580c; }
+.hc-badge-modulo--detecciones::before { background: #be123c; }
 
 .hc-resumen-stats {
   display: flex;
@@ -181,7 +182,14 @@
   height: 7px;
   border-radius: 50%;
   display: inline-block;
+  background: #9aa3a6;
 }
+
+.hc-tabla-resultados .hc-modulo-punto--consulta_externa { background: #2563eb; }
+.hc-tabla-resultados .hc-modulo-punto--planificacion_familiar { background: #7c3aed; }
+.hc-tabla-resultados .hc-modulo-punto--salud_bucal { background: #0d9488; }
+.hc-tabla-resultados .hc-modulo-punto--salud_nino { background: #ea580c; }
+.hc-tabla-resultados .hc-modulo-punto--detecciones { background: #be123c; }
 
 /* Datos generales: grid de 2 columnas, lectura y edición */
 .hc-datos-grid {
