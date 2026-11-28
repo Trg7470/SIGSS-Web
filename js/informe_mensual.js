@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    document.getElementById("titulo-bienvenida").textContent = "Informe Mensual";
+    document.getElementById("descripcion-bienvenida").textContent = "Módulo de generación de informes mensuales.";
 
     const formulario = document.getElementById("form_filtros_informe");
     formulario.addEventListener("submit", (evento) => {

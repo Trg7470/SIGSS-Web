@@ -10,7 +10,9 @@ const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
 
 const BASE_API = "http://localhost:3000/api";
 const URL_EXPORTAR = `${BASE_API}/documentos/exportar`;
+const URL_PRESTADORES = `${BASE_API}/prestadores`;
 const LIMITE_POR_PAGINA = 10;
+const ROLES_CON_FILTRO_MEDICO = ["Personal administrativo", "Jefe de Jurisdicción"];
 
 function url_historial(modulo) {
     return `${BASE_API}/modules/${modulo}/historial`;
@@ -18,8 +20,10 @@ function url_historial(modulo) {
 
 let paginador = null;
 let modulo_actual = null;
+let mostrar_filtro_medico = false;
+let prestador_fijo = "";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
         mostrarPopup({
             tipo: "error",
@@ -38,6 +42,19 @@ document.addEventListener("DOMContentLoaded", () => {
             "no se puede determinar qué historial consultar."
         );
     }
+
+    mostrar_filtro_medico = ROLES_CON_FILTRO_MEDICO.includes(Usuario.Rol);
+    const contenedor_filtro_medico = document.getElementById("contenedor-filtro-medico");
+    if (contenedor_filtro_medico) {
+        contenedor_filtro_medico.style.display = mostrar_filtro_medico ? "" : "none";
+    }
+
+    if (mostrar_filtro_medico) {
+        await cargar_medicos();
+    } else if (Usuario.Rol === "Médico") {
+        prestador_fijo = Usuario.Curp || "";
+    }
+
     document.getElementById("form-filtros-historial")
         .addEventListener("submit", (evento) => {
             evento.preventDefault();
@@ -47,6 +64,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("boton-limpiar-filtros")
         .addEventListener("click", () => {
             document.getElementById("filtro-busqueda").value = "";
+            if (mostrar_filtro_medico) {
+                document.getElementById("filtro-medico").value = "";
+            }
             buscar_historial(modulo_actual, 1);
         });
 
@@ -56,6 +76,25 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("titulo-bienvenida").textContent = `Consulta de Registros`;
     document.getElementById("descripcion-bienvenida").textContent = `Módulo para consultar los registros de consultas realizadas en el sistema.`;
 });
+
+async function cargar_medicos() {
+    try {
+        const respuesta = await fetch(URL_PRESTADORES, { credentials: "include" });
+        if (!respuesta.ok) return;
+
+        const prestadores = await respuesta.json();
+        const select = document.getElementById("filtro-medico");
+
+        prestadores.forEach((prestador) => {
+            const opcion = document.createElement("option");
+            opcion.value = prestador.Curp;
+            opcion.textContent = `${prestador.nombre_completo} (${prestador.tipo_personal})`;
+            select.appendChild(opcion);
+        });
+    } catch (error) {
+        console.error("Error al cargar el catálogo de médicos:", error);
+    }
+}
 
 function formatear_fecha_para_mostrar(valor_fecha) {
     if (!valor_fecha) return "—";
@@ -81,6 +120,11 @@ async function buscar_historial(modulo, pagina = 1) {
     const fecha_inicial = document.getElementById("filtro-fecha-inicial").value;
     const fecha_final = document.getElementById("filtro-fecha-final").value;
     const busqueda = document.getElementById("filtro-busqueda").value.trim();
+
+    let medico = prestador_fijo;
+    if (mostrar_filtro_medico) {
+        medico = document.getElementById("filtro-medico").value;
+    }
 
     if (!fecha_inicial || !fecha_final) {
         mostrarPopup({
@@ -116,9 +160,12 @@ async function buscar_historial(modulo, pagina = 1) {
         limite: String(LIMITE_POR_PAGINA)
     });
     if (busqueda) parametros.set("busqueda", busqueda);
+    if (medico) parametros.set("prestador", medico);
 
     try {
-        const response = await fetch(`${url_historial(modulo_actual)}?${parametros.toString()}`);
+        const response = await fetch(`${url_historial(modulo_actual)}?${parametros.toString()}`, {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             const mensaje = await obtener_mensaje_error(response);
@@ -327,7 +374,9 @@ async function exportar_consulta(boton) {
     });
 
     try {
-        const response = await fetch(`${URL_EXPORTAR}?${parametros.toString()}`);
+        const response = await fetch(`${URL_EXPORTAR}?${parametros.toString()}`, {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             const mensaje = await obtener_mensaje_error(response);

@@ -42,7 +42,7 @@ async function cargar_dashboard() {
         document.getElementById("descripcion-bienvenida");
     if (descripcion_bienvenida) {
         descripcion_bienvenida.textContent =
-            "Sistema Integral de Gestión de Servicios de Salud.";
+            "Sistema Integral de Gestión y Seguimiento de la Salud.";
     }
 
     const nombre_usuario =

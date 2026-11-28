@@ -416,3 +416,55 @@
     text-align: center;
   }
 }
+
+
+/* --------------------------------------------------------------------
+   Selector de módulos (pantalla de Consultas, Jefe de Jurisdicción):
+   mismo diseño que los botones del menú principal del header (rectángulo
+   con borde punteado, relleno azul institucional solo en el activo) en
+   vez del estilo plano por defecto de Bootstrap .nav-pills.
+   -------------------------------------------------------------------- */
+.hc-selector-modulos {
+  gap: 0.5rem;
+}
+
+.hc-selector-modulos .nav-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px dashed rgba(16, 71, 135, 0.45);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #031b4e;
+  background-color: #fff;
+  transition: background-color var(--hc-transicion), color var(--hc-transicion),
+    border-color var(--hc-transicion);
+}
+
+.hc-selector-modulos .nav-link:hover {
+  color: #104787;
+  background-color: var(--hc-fondo-suave);
+}
+
+.hc-selector-modulos .nav-link.active {
+  background-color: var(--az-azul-activo, #1a5fa6);
+  border: 1.5px dashed rgba(255, 255, 255, 0.75);
+  color: #fff;
+}
+
+.hc-selector-modulos .nav-link.active:hover {
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .hc-selector-modulos {
+    flex-wrap: wrap;
+  }
+
+  .hc-selector-modulos .nav-link {
+    flex: 1 1 calc(50% - 0.5rem);
+    justify-content: center;
+    text-align: center;
+  }
+}

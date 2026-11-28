@@ -71,32 +71,37 @@
                                 <div class="card-body">
                                     <form id="form-filtros-historial" novalidate>
                                         <div class="form-row">
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-3">
                                                 <label for="filtro-busqueda">Paciente, CURP o folio</label>
                                                 <div class="input-group">
-                                                    <input type="text" class="form-control" id="filtro-busqueda"
-                                                        placeholder="Ingrese el nombre, CURP o folio" />
+                                                <input type="text" class="form-control" id="filtro-busqueda"
+                                                    placeholder="Ingrese el nombre, CURP o folio" />
                                                 </div>
                                             </div>
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-3">
                                                 <label for="filtro-fecha-inicial">Fecha inicial</label>
                                                 <div class="input-group">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i
-                                                                class="fa-solid fa-calendar-days"></i></span>
-                                                    </div>
-                                                    <input type="date" class="form-control" id="filtro-fecha-inicial" />
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa-solid fa-calendar-days"></i></span>
+                                                </div>
+                                                <input type="date" class="form-control" id="filtro-fecha-inicial" />
                                                 </div>
                                             </div>
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-3">
                                                 <label for="filtro-fecha-final">Fecha final</label>
                                                 <div class="input-group">
-                                                    <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i
-                                                                class="fa-solid fa-calendar-days"></i></span>
-                                                    </div>
-                                                    <input type="date" class="form-control" id="filtro-fecha-final" />
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa-solid fa-calendar-days"></i></span>
                                                 </div>
+                                                <input type="date" class="form-control" id="filtro-fecha-final" />
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-3" id="contenedor-filtro-medico">
+                                                <label for="filtro-medico">Médico</label>
+                                                <select class="form-control" id="filtro-medico">
+                                                <option value="" selected>Todos los médicos</option>
+                                                </select>
+                                            </div>
                                             </div>
                                         </div>
                                         <div class="form-row justify-content-end hc-fila-botones">
