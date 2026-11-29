@@ -8,13 +8,11 @@
   <meta name="author" content="SIGSS" />
   <title>SIGSS | Nota médica</title>
 
-  <!-- Hojas de estilo de iconos (raíz = ../../../) -->
   <link href="/lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
   <link href="/lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
   <link href="/lib/typicons.font/typicons.css" rel="stylesheet" />
   <link href="/lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
 
-  <!-- Hojas de estilo de la plantilla -->
   <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="/css/popup.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
@@ -23,14 +21,8 @@
 </head>
 
 <body id="pagina-sigss">
-  <!-- ================================================== -->
-  <!-- ENCABEZADO PRINCIPAL                               -->
-  <!-- ================================================== -->
   <div data-layout="/partials/header.html"></div>
 
-  <!-- ================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                -->
-  <!-- ================================================== -->
   <main id="seccion-contenido" class="az-content az-content-dashboard">
     <div id="contenedor-contenido" class="container">
       <div id="contenido-dashboard" class="az-content-body">
@@ -48,7 +40,6 @@
         <section id="seccion-panel-usuario" aria-label="Formulario de nota médica">
           <div id="contenedor-modulos" class="sigss-formulario">
 
-            <!-- Datos de la unidad y del paciente (autollenado) -->
             <div class="shadow card card-body mt-4" id="datos-unidad-paciente">
               <div class="card-title">
                 <h5>Datos de la unidad y del paciente</h5>
@@ -121,7 +112,6 @@
               </div>
             </div>
 
-            <!-- Signos vitales (autollenado) -->
             <div class="shadow card card-body mt-4" id="signos-vitales">
               <div class="card-title">
                 <h5>Signos vitales <small class="text-muted">(autollenado)</small></h5>
@@ -170,7 +160,6 @@
               </div>
             </div>
 
-            <!-- Evaluación clínica (captúrala aquí) -->
             <div class="shadow card card-body mt-4" id="evaluacion-clinica">
               <div class="card-title">
                 <h5>Evaluación clínica <small class="text-muted">(captúrala aquí, no viene de Registrar Consulta)</small></h5>
@@ -195,7 +184,6 @@
               </div>
             </div>
 
-            <!-- Diagnóstico (prellenado desde Registrar Consulta, editable) -->
             <div class="shadow card card-body mt-4" id="diagnostico">
               <div class="card-title">
                 <h5>Diagnóstico(s) <small class="text-muted">(nombre prellenado desde Registrar Consulta; agrega la clave CIE-10)</small></h5>
@@ -208,7 +196,6 @@
               </div>
             </div>
 
-            <!-- Plan de tratamiento y cierre (captúrala aquí) -->
             <div class="shadow card card-body mt-4" id="plan-cierre">
               <div class="card-title">
                 <h5>Plan de tratamiento y cierre <small class="text-muted">(captúrala aquí)</small></h5>
@@ -283,7 +270,6 @@
               </div>
             </div>
 
-            <!-- Acciones -->
             <div class="shadow card card-body mt-4 mb-4 align-items-end" id="acciones">
               <div class="card-body">
                 <button type="button" class="btn btn-danger" id="cancelar">Cancelar</button>
@@ -300,24 +286,16 @@
     </div>
   </main>
 
-  <!-- ================================================== -->
-  <!-- PIE DE PÁGINA                                      -->
-  <!-- ================================================== -->
   <div data-layout="/partials/footer.html"></div>
 
-  <!-- Ventanas modales (popup de estado + modal genérico) -->
   <div data-layout="/partials/modales.html"></div>
 
-  <!-- ================================================== -->
-  <!-- BIBLIOTECAS JAVASCRIPT                             -->
-  <!-- ================================================== -->
   <script src="/js/layout.js"></script>
   <script src="/lib/jquery/jquery.min.js"></script>
   <script src="/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/lib/ionicons/ionicons.js"></script>
   <script src="/js/popup.js"></script>
 
-  <!-- Lógica personalizada del SIGSS -->
   <script type="module" src="/js/nota_medica.js"></script>
   <script src="/js/dashboard.js"></script>
   <script src="/js/clock.js"></script>

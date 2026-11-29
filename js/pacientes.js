@@ -129,8 +129,6 @@ async function listar_pacientes(pagina = 1) {
     }
 }
 
-
-
 function obtener_cuerpo_tabla() {
     return document.getElementById("cuerpo-tabla-pacientes");
 }

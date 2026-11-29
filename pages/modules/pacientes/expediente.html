@@ -8,31 +8,22 @@
   <meta name="author" content="SIGSS" />
   <title>SIGSS | Expediente del paciente</title>
 
-  <!-- Hojas de estilo de iconos (raíz = ../../../) -->
   <link href="../../../lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
   <link href="../../../lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
   <link href="../../../lib/typicons.font/typicons.css" rel="stylesheet" />
   <link href="../../../lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
 
-  <!-- Hojas de estilo de la plantilla -->
   <link rel="stylesheet" href="../../../lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="../../../css/popup.css" />
   <link rel="stylesheet" href="../../../css/modal.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
   <link rel="stylesheet" href="../../../css/consulta_externa.css" />
-  <!-- Estilos propios del expediente del paciente (nuevo) -->
   <link rel="stylesheet" href="../../../css/expediente.css" />
 </head>
 
 <body id="pagina-sigss">
-  <!-- ================================================== -->
-  <!-- ENCABEZADO PRINCIPAL                               -->
-  <!-- ================================================== -->
   <div data-layout="/partials/header.html"></div>
 
-  <!-- ================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                -->
-  <!-- ================================================== -->
   <main id="seccion-contenido" class="az-content az-content-dashboard">
     <div id="contenedor-contenido" class="container">
       <div id="contenido-dashboard" class="az-content-body">
@@ -55,7 +46,6 @@
         <section id="seccion-expediente" aria-label="Expediente del paciente">
           <div class="sigss-formulario">
 
-            <!-- Tarjeta resumen del paciente -->
             <div class="shadow card hc-card-resumen mt-4" id="tarjeta-resumen-paciente">
               <div class="card-body hc-resumen-body">
                 <div class="hc-expediente-avatar">
@@ -74,7 +64,6 @@
                     <span>Entidad de nacimiento: <strong id="texto-entidad-paciente"></strong></span>
                   </div>
                   <div class="hc-resumen-badges" id="contenedor-badges-modulos">
-                    <!-- Badges de módulos con historial, generados por expediente.js -->
                   </div>
                 </div>
 
@@ -91,7 +80,6 @@
               </div>
             </div>
 
-            <!-- Pestañas -->
             <ul class="nav nav-tabs hc-tabs mt-4" id="tabs-expediente" role="tablist">
               <li class="nav-item">
                 <a class="nav-link active" id="tab-historial-tab" data-toggle="tab" href="#tab-historial"
@@ -109,9 +97,6 @@
 
             <div class="tab-content hc-tab-content" id="contenido-tabs-expediente">
 
-              <!-- ======================= -->
-              <!-- Historial clínico       -->
-              <!-- ======================= -->
               <div class="tab-pane fade show active" id="tab-historial" role="tabpanel" aria-labelledby="tab-historial-tab">
                 <div class="shadow card hc-card-resultados mt-3" id="tarjeta-historial">
                   <div class="card-header hc-card-header">
@@ -146,7 +131,6 @@
                           </tr>
                         </thead>
                         <tbody id="cuerpo-tabla-historial-expediente">
-                          <!-- Filas generadas por expediente.js reutilizando buscar_historial -->
                         </tbody>
                       </table>
                     </div>
@@ -154,9 +138,6 @@
                 </div>
               </div>
 
-              <!-- ======================= -->
-              <!-- Datos generales         -->
-              <!-- ======================= -->
               <div class="tab-pane fade" id="tab-datos" role="tabpanel" aria-labelledby="tab-datos-tab">
                 <div class="shadow card hc-card-resultados mt-3" id="tarjeta-datos-generales">
                   <div class="card-header hc-card-header d-flex justify-content-between align-items-center">
@@ -169,9 +150,6 @@
                   </div>
 
                   <div class="card-body">
-                    <!-- Reutiliza el mismo formulario modal de alta/edición
-                         que ya existe en pacientes.html (pacientes_formulario.js),
-                         así que aquí solo se muestra en modo lectura. -->
                     <div class="hc-datos-grid" id="vista-lectura-datos">
                       <div><span class="hc-datos-label">Nombre completo</span><span class="hc-datos-valor" id="lectura-nombre"></span></div>
                       <div><span class="hc-datos-label">CURP</span><span class="hc-datos-valor" id="lectura-curp"></span></div>
@@ -188,16 +166,11 @@
                 </div>
               </div>
 
-              <!-- ======================= -->
-              <!-- Notas médicas           -->
-              <!-- ======================= -->
               <div class="tab-pane fade" id="tab-notas" role="tabpanel" aria-labelledby="tab-notas-tab">
                 <p class="text-muted small mt-3 mb-2">
                   Consultas de este paciente que tienen una nota médica registrada.
                 </p>
                 <div id="contenedor-notas-medicas">
-                  <!-- Tarjetas generadas por expediente.js a partir del
-                       historial (filas con id_nota_medica). -->
                 </div>
                 <div class="text-muted small d-none" id="texto-sin-notas">
                   Este paciente no tiene notas médicas registradas.
@@ -212,24 +185,16 @@
     </div>
   </main>
 
-  <!-- ================================================== -->
-  <!-- PIE DE PÁGINA                                      -->
-  <!-- ================================================== -->
   <div data-layout="/partials/footer.html"></div>
 
-  <!-- Ventanas modales (popup de estado + modal genérico) -->
   <div data-layout="/partials/modales.html"></div>
 
-  <!-- ================================================== -->
-  <!-- BIBLIOTECAS JAVASCRIPT                             -->
-  <!-- ================================================== -->
   <script src="/js/layout.js"></script>
   <script src="../../../lib/jquery/jquery.min.js"></script>
   <script src="../../../lib/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../../../lib/ionicons/ionicons.js"></script>
   <script src="../../../js/popup.js"></script>
   
-  <!-- Lógica propia de SIGSS -->
   <script src="../../../js/modal_manager.js"></script>
   <script type="module" src="../../../js/expediente.js"></script>
   <script src="../../../js/dashboard.js"></script>

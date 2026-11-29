@@ -8,13 +8,11 @@
   <meta name="author" content="SIGSS" />
   <title>SIGSS | Planificación familiar</title>
 
-  <!-- Hojas de estilo de iconos (raíz = ../../../) -->
   <link href="../../../lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
   <link href="../../../lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
   <link href="../../../lib/typicons.font/typicons.css" rel="stylesheet" />
   <link href="../../../lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
 
-  <!-- Hojas de estilo de la plantilla -->
   <link rel="stylesheet" href="../../../lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="/css/popup.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
@@ -23,15 +21,9 @@
 </head>
 
 <body id="pagina-sigss">
-  <!-- ================================================== -->
-  <!-- ENCABEZADO PRINCIPAL                               -->
-  <!-- ================================================== -->
     <div data-layout="/partials/header.html"></div>
 
 
-  <!-- ================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                -->
-  <!-- ================================================== -->
   <main id="seccion-contenido" class="az-content az-content-dashboard">
     <div id="contenedor-contenido" class="container">
       <div id="contenido-dashboard" class="az-content-body">
@@ -54,7 +46,6 @@
         <section id="seccion-panel-usuario" aria-label="Formulario de planificación familiar">
           <div id="contenedor-modulos" class="sigss-formulario">
 
-            <!-- Identificación y Atención -->
             <div class="shadow card card-body mt-4" id="identificacion-atencion">
               <div class="card-title">
                 <h5>Identificación y Atención</h5>
@@ -108,7 +99,6 @@
               </div>
             </div>
 
-            <!-- Información del Paciente -->
             <div class="shadow card card-body mt-4" id="informacion-paciente">
               <div class="card-title">
                 <h5>Información del Paciente</h5>
@@ -186,7 +176,6 @@
               </div>
             </div>
 
-            <!-- Mediciones -->
             <div class="shadow card card-body mt-4" id="mediciones">
               <div class="card-title">
                 <h5>Mediciones</h5>
@@ -288,7 +277,6 @@
               </div>
             </div>
 
-            <!-- Cobertura y Diagnóstico -->
             <div class="shadow card card-body mt-4" id="cobertura-diagnostico">
               <div class="card-title">
                 <h5>Cobertura y Diagnóstico</h5>
@@ -336,7 +324,6 @@
                 <div class="form-group">
                   <p class="font-weight-bold">Diagnóstico</p>
 
-                  <!-- Diagnóstico A -->
                   <div class="form-row mb-3">
                     <div class="col-md-1 d-flex align-items-end">
                       <span class="form-control-plaintext">A&#41;</span>
@@ -350,7 +337,6 @@
                     </div>
                   </div>
 
-                  <!-- Diagnóstico B -->
                   <div class="form-row mb-3">
                     <div class="col-md-1 d-flex align-items-end">
                       <span class="form-control-plaintext">B&#41;</span>
@@ -372,7 +358,6 @@
                     </div>
                   </div>
 
-                  <!-- Diagnóstico C -->
                   <div class="form-row">
                     <div class="col-md-1 d-flex align-items-end">
                       <span class="form-control-plaintext">C&#41;</span>
@@ -397,7 +382,6 @@
               </div>
             </div>
 
-            <!-- Atenciones de Planificación Familiar -->
             <div class="shadow card card-body mt-4 mb-4" id="planificacion-familiar">
               <div class="card-title">
                 <h5>Atenciones de Planificación Familiar</h5>
@@ -520,7 +504,6 @@
               </div>
             </div>
 
-            <!-- Orientación - Consejería -->
             <div class="shadow card card-body mt-4 mb-4" id="orientacion-consejeria">
               <div class="card-title">
                 <h5>Orientación - Consejería</h5>
@@ -563,7 +546,6 @@
               </div>
             </div>
 
-            <!-- Promoción de la Salud -->
             <div class="shadow card card-body mt-4 mb-4" id="promocion-salud">
               <div class="card-title">
                 <h5>Promoción de la Salud</h5>
@@ -596,7 +578,6 @@
               </div>
             </div>
 
-            <!-- Referencia y Contrarreferencia -->
             <div class="shadow card card-body mt-4 mb-4" id="referencias">
               <div class="card-title">
                 <h5>Referencia y Contrarreferencia</h5>
@@ -638,7 +619,6 @@
               </div>
             </div>
 
-            <!-- Teleconsulta -->
             <div class="shadow card card-body mt-4 mb-4" id="teleconsulta">
               <div class="card-title">
                 <h5>Teleconsulta</h5>
@@ -675,7 +655,6 @@
               </div>
             </div>
 
-            <!-- Seguimiento -->
             <div class="shadow card card-body mt-4 mb-4" id="seguimiento">
               <div class="card-title">
                 <h5>Seguimiento</h5>
@@ -690,7 +669,6 @@
               </div>
             </div>
 
-            <!-- Acciones -->
            <div class="shadow card card-body mt-4 mb-4 align-items-end" id="acciones">
               <div class="card-body">
                 <button type="button" class="btn btn-danger mr-2" id="cancelar">Cancelar</button>
@@ -705,30 +683,21 @@
     </div>
   </main>
 
-  <!-- ================================================== -->
-  <!-- PIE DE PÁGINA                                      -->
-  <!-- ================================================== -->
     <div data-layout="/partials/footer.html"></div>
 
-  <!-- Ventanas modales (popup de estado + modal genérico) -->
   <div data-layout="/partials/modales.html"></div>
 
-  <!-- ================================================== -->
-  <!-- BIBLIOTECAS JAVASCRIPT                             -->
-  <!-- ================================================== -->
   <script src="/js/layout.js"></script>
   <script src="../../../lib/jquery/jquery.min.js"></script>
   <script src="../../../lib/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../../../lib/ionicons/ionicons.js"></script>
   <script src="../../../js/popup.js"></script>
 
-  <!-- Bibliotecas de gráficas de Azia -->
   <script src="../../../lib/jquery.flot/jquery.flot.js"></script>
   <script src="../../../lib/jquery.flot/jquery.flot.resize.js"></script>
   <script src="../../../lib/chart.js/Chart.bundle.min.js"></script>
   <script src="../../../lib/peity/jquery.peity.min.js"></script>
 
-  <!-- Lógica personalizada del SIGSS -->
   <script src="../../../js/modal_manager.js"></script>
   <script type="module" src="../../../js/planificacion_familiar.js"></script>
   <script src="../../../js/dashboard.js"></script>

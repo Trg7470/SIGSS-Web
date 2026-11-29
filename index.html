@@ -10,7 +10,6 @@
 
   <title>SIGSS - Login</title>
 
-  <!-- vendor css -->
   <link href="/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
   <link href="/lib/ionicons/css/ionicons.min.css" rel="stylesheet">
   <link href="/lib/typicons.font/typicons.css" rel="stylesheet">
@@ -20,8 +19,6 @@
 </head>
 
 <body class="az-body">
-
-  <!-- Encabezado / Header Superior -->
   <header class="header-superior">
     <div class="encabezado">
       <img src="/assets/images/SSD_Servicios_Durango_Azul.jpeg" class="logo" alt="Logo izquierdo" width="95"
@@ -43,17 +40,14 @@
         <h3>SISTEMA INTEGRAL DE GESTIÓN</h3>
         <h3>Y SEGUIMIENTO DE LA SALUD</h3>
         <h4>Ingresa tus credenciales para acceder al sistema. </h4>
-
         <form id="form-login">
           <div class="form-group">
             <label>Usuario</label>
             <input type="text" class="form-control" placeholder="Ingresa tu nombre de usuario" id="usuario">
-          </div><!-- form-group -->
-          <div class="form-group">
-            <label>Contraseña</label>
-            <input type="password" class="form-control" placeholder="Ingresa tu contraseña" id="password">
-          </div><!-- form-group -->
-          <button class="btn btn-az-primary btn-block" id="Iniciar-Sesion">Iniciar Sesión</button>
+            <div class="form-group">
+              <label>Contraseña</label>
+              <input type="password" class="form-control" placeholder="Ingresa tu contraseña" id="password">
+              <button class="btn btn-az-primary btn-block" id="Iniciar-Sesion">Iniciar Sesión</button>
         </form>
       </div>
     </div>
@@ -61,7 +55,6 @@
   <div id="modalPopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
     aria-describedby="modal-mensaje">
     <div class="popup-card">
-      <!-- Botón cerrar -->
       <button id="popup-cerrar" class="popup-cerrar" type="button" aria-label="Cerrar diálogo">
         &times;
       </button>

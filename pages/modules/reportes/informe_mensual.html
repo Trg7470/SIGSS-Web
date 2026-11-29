@@ -8,32 +8,22 @@
   <meta name="author" content="SIGSS" />
   <title>SIGSS | Informe mensual</title>
 
-  <!-- Hojas de estilo de iconos (raíz = ../../../) -->
   <link href="../../../lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
   <link href="../../../lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
   <link href="../../../lib/typicons.font/typicons.css" rel="stylesheet" />
   <link href="../../../lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
 
-  <!-- Hojas de estilo de la plantilla -->
   <link rel="stylesheet" href="../../../lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="/css/popup.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
   <link rel="stylesheet" href="/css/modal.css" />
-  <!-- Reaprovechamos las tarjetas (mismas clases hc-*); aquí solo se agrega
-       lo propio de esta pantalla. -->
   <link rel="stylesheet" href="../../../css/consultas_registros.css" />
   <link rel="stylesheet" href="../../../css/informe_mensual.css" />
 </head>
 
 <body id="pagina-sigss">
-  <!-- ================================================== -->
-  <!-- ENCABEZADO PRINCIPAL                               -->
-  <!-- ================================================== -->
     <div data-layout="/partials/header.html"></div>
 
-  <!-- ================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                -->
-  <!-- ================================================== -->
   <main id="seccion-contenido" class="az-content az-content-dashboard">
     <div id="contenedor-contenido" class="container">
       <div id="contenido-dashboard" class="az-content-body">
@@ -57,7 +47,6 @@
         <section id="seccion-informe-mensual" aria-label="Generación del informe mensual">
           <div id="contenedor-informe" class="sigss-formulario">
 
-            <!-- Filtros -->
             <div class="shadow card hc-card-filtros mt-4" id="tarjeta-filtros">
               <div class="card-header hc-card-header" id="encabezado-filtros" data-toggle="collapse"
                 href="#cuerpo-filtros" role="button" aria-expanded="true" aria-controls="cuerpo-filtros">
@@ -119,23 +108,15 @@
     </div>
   </main>
 
-  <!-- ================================================== -->
-  <!-- PIE DE PÁGINA                                      -->
-  <!-- ================================================== -->
     <div data-layout="/partials/footer.html"></div>
 
-  <!-- Ventanas modales (popup de estado + modal genérico) -->
   <div data-layout="/partials/modales.html"></div>
 
-  <!-- ================================================== -->
-  <!-- BIBLIOTECAS JAVASCRIPT                             -->
-  <!-- ================================================== -->
   <script src="/js/layout.js"></script>
   <script src="../../../lib/jquery/jquery.min.js"></script>
   <script src="../../../lib/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../../../lib/ionicons/ionicons.js"></script>
   <script src="../../../js/popup.js"></script>
-  <!-- Lógica propia de SIGSS -->
   <script type="module" src="../../../js/informe_mensual.js"></script>
   <script src="../../../js/dashboard.js"></script>
   <script src="../../../js/clock.js"></script>

@@ -8,13 +8,11 @@
   <meta name="author" content="SIGSS" />
   <title>SIGSS | Detecciones</title>
 
-  <!-- Hojas de estilo de iconos (raíz = ../../../) -->
   <link href="/lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
   <link href="/lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
   <link href="/lib/typicons.font/typicons.css" rel="stylesheet" />
   <link href="/lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
 
-  <!-- Hojas de estilo de la plantilla -->
   <link rel="stylesheet" href="../../../lib/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="../../../css/popup.css" />
   <link rel="stylesheet" href="../../../css/dashboard.css" />
@@ -23,15 +21,9 @@
 </head>
 
 <body id="pagina-sigss">
-  <!-- ================================================== -->
-  <!-- ENCABEZADO PRINCIPAL                               -->
-  <!-- ================================================== -->
     <div data-layout="/partials/header.html"></div>
 
 
-  <!-- ================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                -->
-  <!-- ================================================== -->
   <main id="seccion-contenido" class="az-content az-content-dashboard">
     <div id="contenedor-contenido" class="container">
       <div id="contenido-dashboard" class="az-content-body">
@@ -54,7 +46,6 @@
         <section id="seccion-panel-usuario" aria-label="Formulario de detecciones">
           <div id="contenedor-modulos" class="sigss-formulario">
 
-            <!-- Identificación y Atención -->
             <div class="shadow card card-body mt-4" id="identificacion-atencion">
               <div class="card-title">
                 <h5>Identificación y Atención</h5>
@@ -108,7 +99,6 @@
               </div>
             </div>
 
-            <!-- Información del Paciente -->
             <div class="shadow card card-body mt-4" id="informacion-paciente">
               <div class="card-title">
                 <h5>Información del Paciente</h5>
@@ -187,7 +177,6 @@
               </div>
             </div>
 
-            <!-- Mediciones -->
             <div class="shadow card card-body mt-4" id="mediciones">
               <div class="card-title">
                 <h5>Mediciones</h5>
@@ -285,7 +274,6 @@
               </div>
             </div>
 
-            <!-- Discapacidad, Primera vez y Embarazo -->
             <div class="shadow card card-body mt-4 mb-4" id="deteccion-general">
               <div class="card-title">
                 <h5>Discapacidad, Primera Vez y Embarazo</h5>
@@ -307,7 +295,6 @@
                   </div>
                 </div>
 
-                <!-- Discapacidad -->
                 <p class="font-weight-bold mb-1">Dificultad para: (discapacidad)</p>
                 <div class="form-row">
                   <div class="form-group col-md-4">
@@ -360,7 +347,6 @@
               </div>
             </div>
 
-            <!-- Depresión y Ansiedad -->
             <div class="shadow card card-body mt-4 mb-4" id="depresion-ansiedad">
               <div class="card-title">
                 <h5>Depresión y Ansiedad (10 años y más)</h5>
@@ -395,7 +381,6 @@
               </div>
             </div>
 
-            <!-- Detecciones y Revaloraciones 60+ -->
             <div class="shadow card card-body mt-4 mb-4" id="revaloraciones-60">
               <div class="card-title">
                 <h5>Detecciones y Revaloraciones (60 años y más)</h5>
@@ -550,7 +535,6 @@
               </div>
             </div>
 
-            <!-- Riesgo de Fracturas por Osteoporosis -->
             <div class="shadow card card-body mt-4 mb-4" id="riesgo-osteoporosis">
               <div class="card-title">
                 <h5>Riesgo de Fracturas por Osteoporosis (50 años y más)</h5>
@@ -570,7 +554,6 @@
               </div>
             </div>
 
-            <!-- Enfermedades Cardiometabólicas -->
             <div class="shadow card card-body mt-4 mb-4" id="cardiometabolicas">
               <div class="card-title">
                 <h5>Enfermedades Cardiometabólicas (20 años y más)</h5>
@@ -623,7 +606,6 @@
               </div>
             </div>
 
-            <!-- Consumo de Sustancias Psicoactivas -->
             <div class="shadow card card-body mt-4 mb-4" id="consumo-sustancias">
               <div class="card-title">
                 <h5>Consumo de Sustancias Psicoactivas</h5>
@@ -720,7 +702,6 @@
               </div>
             </div>
 
-            <!-- Cáncer / Violencia / Síndrome de Turner -->
             <div class="shadow card card-body mt-4 mb-4" id="cancer-violencia-turner">
               <div class="card-title">
                 <h5>Cáncer, Violencia y Síndrome de Turner</h5>
@@ -792,7 +773,6 @@
               </div>
             </div>
 
-            <!-- Detección Exclusiva para Hombres -->
             <div class="shadow card card-body mt-4 mb-4" id="deteccion-hombres">
               <div class="card-title">
                 <h5>Detección Exclusiva para Hombres</h5>
@@ -816,7 +796,6 @@
               </div>
             </div>
 
-            <!-- Probable TB y Espirometría -->
             <div class="shadow card card-body mt-4 mb-4" id="tb-espirometria">
               <div class="card-title">
                 <h5>Probable Tuberculosis y Espirometría</h5>
@@ -856,7 +835,6 @@
               </div>
             </div>
 
-            <!-- ITS -->
             <div class="shadow card card-body mt-4 mb-4" id="its">
               <div class="card-title">
                 <h5>ITS (Infecciones de Transmisión Sexual)</h5>
@@ -934,7 +912,6 @@
               </div>
             </div>
 
-            <!-- Acciones -->
             <div class="shadow card card-body mt-4 mb-4 align-items-end" id="acciones">
               <div class="card-body">
                 <button type="button" class="btn btn-danger mr-2" id="cancelar">Cancelar</button>
@@ -949,30 +926,21 @@
     </div>
   </main>
 
-  <!-- ================================================== -->
-  <!-- PIE DE PÁGINA                                      -->
-  <!-- ================================================== -->
     <div data-layout="/partials/footer.html"></div>
 
-  <!-- Ventanas modales (popup de estado + modal genérico) -->
   <div data-layout="/partials/modales.html"></div>
 
-  <!-- ================================================== -->
-  <!-- BIBLIOTECAS JAVASCRIPT                             -->
-  <!-- ================================================== -->
   <script src="/js/layout.js"></script>
   <script src="/lib/jquery/jquery.min.js"></script>
   <script src="/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="/lib/ionicons/ionicons.js"></script>
   <script src="/js/popup.js"></script>
 
-  <!-- Bibliotecas de gráficas de Azia -->
   <script src="/lib/jquery.flot/jquery.flot.js"></script>
   <script src="/lib/jquery.flot/jquery.flot.resize.js"></script>
   <script src="/lib/chart.js/Chart.bundle.min.js"></script>
   <script src="/lib/peity/jquery.peity.min.js"></script>
 
-  <!-- Lógica personalizada del SIGSS -->
   <script src="/js/modal_manager.js"></script>
   <script type="module" src="/js/detecciones.js"></script>
   <script src="/js/dashboard.js"></script>
