@@ -3,6 +3,13 @@ let modalPopup = null;
 let elementoConFocoAnterior = null;
 let resolverConfirmacion = null;
 
+// Para que el popup de "carga" siempre se vea al menos un ratito, aunque
+// la operación real haya sido instantánea.
+let tiempoMostradoPopup = null;
+let tipoPopupActual = null;
+let temporizadorCierrePendiente = null;
+const TIEMPO_MINIMO_CARGA_MS = 1500;
+
 const ICONOS = {
     carga: `<i class="fas fa-spinner fa-spin"></i>`,
     exito: `<i class="fas fa-check-circle"></i>`,
@@ -80,6 +87,13 @@ function mostrarPopup({
 
     resolverPopup(false);
 
+    // Cualquier cierre diferido de un popup anterior ya no aplica: este es
+    // un popup nuevo con su propio conteo de tiempo mínimo.
+    if (temporizadorCierrePendiente !== null) {
+        clearTimeout(temporizadorCierrePendiente);
+        temporizadorCierrePendiente = null;
+    }
+
     if (!modalPopup.classList.contains("show")) {
         elementoConFocoAnterior = document.activeElement;
     }
@@ -107,6 +121,9 @@ function mostrarPopup({
 
     botonesConfirmacion.classList.remove("mostrar");
     btn.classList.remove("mostrar");
+
+    tiempoMostradoPopup = Date.now();
+    tipoPopupActual = tipoValido;
 
     if (confirmar) {
 
@@ -162,6 +179,28 @@ function confirmarPopup() {
 
 function cerrarPopup() {
     if (!modalPopup || !modalPopup.classList.contains("show")) return;
+
+    // Ya hay un cierre programado esperando el mínimo de carga; no hacer
+    // nada más (evita que un Escape o un doble clic lo cierre antes de hora).
+    if (temporizadorCierrePendiente !== null) return;
+
+    if (tipoPopupActual === "carga" && tiempoMostradoPopup !== null) {
+        const transcurrido = Date.now() - tiempoMostradoPopup;
+        const faltante = TIEMPO_MINIMO_CARGA_MS - transcurrido;
+
+        if (faltante > 0) {
+            temporizadorCierrePendiente = setTimeout(() => {
+                temporizadorCierrePendiente = null;
+                cerrarPopupInterno();
+            }, faltante);
+            return;
+        }
+    }
+
+    cerrarPopupInterno();
+}
+
+function cerrarPopupInterno() {
     resolverPopup(false);
     modalPopup.classList.remove("show");
     document.getElementById("modal-botones-confirmacion")
@@ -175,6 +214,8 @@ function cerrarPopup() {
         elementoConFocoAnterior.focus();
     }
     elementoConFocoAnterior = null;
+    tipoPopupActual = null;
+    tiempoMostradoPopup = null;
 }
 
 document.addEventListener("keydown", function(event) {
