@@ -596,17 +596,17 @@ function generar_menu_jefe_jurisdiccion() {
                 Consultas
             </a>
         </li>
-        <!-- PACIENTES -->
-        <li id="nav-pacientes" class="nav-item">
+        <!-- ESTADÍSTICAS -->
+        <li id="nav-estadisticas" class="nav-item">
             <a
-                href="/pages/modules/pacientes/index.html"
-                id="opcion-registrar-pacientes"
+                href="/pages/modules/estadisticas/index.html"
+                id="opcion-estadisticas"
                 class="nav-link"
-                data-modulo="pacientes"
-                data-vista="pacientes"
+                data-modulo="estadisticas"
+                data-vista="estadisticas"
             >
-                <i class="typcn typcn-user mr-2"></i>
-                Pacientes
+                <i class="typcn typcn-chart-bar-outline mr-2"></i>
+                Estadísticas
             </a>
         </li>
     `;

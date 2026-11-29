@@ -1,0 +1,22 @@
+.hc-card-grafica {
+  overflow: hidden;
+}
+
+.hc-grafica-wrapper {
+  position: relative;
+  height: 260px;
+}
+
+.hc-grafica-wrapper.hc-grafica-alta {
+  height: 340px;
+}
+
+@media (max-width: 575.98px) {
+  .hc-grafica-wrapper {
+    height: 220px;
+  }
+
+  .hc-grafica-wrapper.hc-grafica-alta {
+    height: 280px;
+  }
+}

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es-MX">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Sistema Integral de Gestión de Servicios de Salud" />
+  <meta name="author" content="SIGSS" />
+  <title>SIGSS | Estadísticas</title>
+
+  <link href="/lib/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="/lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
+  <link href="/lib/typicons.font/typicons.css" rel="stylesheet" />
+  <link href="/lib/flag-icon-css/css/flag-icon.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/popup.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/modal.css" />
+  <link rel="stylesheet" href="/css/consultas_registros.css" />
+  <link rel="stylesheet" href="/css/estadisticas.css" />
+</head>
+
+<body id="pagina-sigss">
+    <div data-layout="/partials/header.html"></div>
+
+  <main id="seccion-contenido" class="az-content az-content-dashboard">
+    <div id="contenedor-contenido" class="container">
+      <div id="contenido-dashboard" class="az-content-body">
+
+        <section id="seccion-bienvenida" class="az-dashboard-one-title">
+          <div id="informacion-bienvenida">
+            <h1 id="titulo-bienvenida" class="az-dashboard-title">Estadísticas</h1>
+            <p id="descripcion-bienvenida" class="az-dashboard-text">Indicadores generales del CESSA Dr. Isauro
+              Venzor por mes, de todos los módulos.</p>
+          </div>
+          <div id="informacion-adicional" class="az-content-header-right">
+            <div id="informacion-fecha" class="media">
+              <div class="media-body">
+                <label id="fecha">Fecha</label>
+                <h6 id="hora">--/--/----</h6>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="seccion-estadisticas" aria-label="Estadísticas">
+          <div id="contenedor-historial" class="sigss-formulario">
+
+            <!-- Filtros -->
+            <div class="shadow card hc-card-filtros mt-4" id="tarjeta-filtros">
+              <div class="card-header hc-card-header" id="encabezado-filtros" data-toggle="collapse"
+                href="#cuerpo-filtros" role="button" aria-expanded="true" aria-controls="cuerpo-filtros">
+                <span class="hc-card-header-titulo">
+                  <i class="fa-solid fa-filter mr-2"></i>Filtros
+                </span>
+                <i class="fa-solid fa-chevron-up hc-chevron" id="icono-colapso-filtros"></i>
+              </div>
+              <div id="cuerpo-filtros" class="collapse show" aria-labelledby="encabezado-filtros">
+                <div class="card-body">
+                  <form id="form-filtros-estadisticas" novalidate>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="filtro-mes">Mes</label>
+                        <select class="form-control" id="filtro-mes"></select>
+                        <small id="estado-mes" class="form-text text-muted"></small>
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="filtro-limite">Top N (diagnósticos / medicamentos)</label>
+                        <input type="number" class="form-control" id="filtro-limite" min="1" max="50" value="10" />
+                      </div>
+                    </div>
+                    <div class="form-row justify-content-end hc-fila-botones">
+                      <button type="button" class="btn btn-outline-secondary mr-2" id="boton-exportar-excel">
+                        <i class="fa-solid fa-file-excel mr-1"></i>Exportar Excel
+                      </button>
+                      <button type="button" class="btn btn-outline-secondary mr-2" id="boton-exportar-pdf">
+                        <i class="fa-solid fa-file-pdf mr-1"></i>Exportar PDF
+                      </button>
+                      <button type="button" class="btn btn-outline-secondary mr-2" id="boton-limpiar-filtros">
+                        <i class="fa-solid fa-eraser mr-1"></i>Limpiar
+                      </button>
+                      <button type="submit" class="btn btn-primary" id="boton-consultar-estadisticas">
+                        <i class="fa-solid fa-chart-column mr-1"></i>
+                        Consultar
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gráficas -->
+            <div class="row mt-4">
+
+              <div class="col-lg-6 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-table-cells mr-2"></i>Consultas por módulo</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper">
+                      <canvas id="grafica-consultas-modulo"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-user-doctor mr-2"></i>Consultas por médico</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper">
+                      <canvas id="grafica-consultas-medico"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-repeat mr-2"></i>Primera vez / Subsecuente</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper">
+                      <canvas id="grafica-primera-subsecuente"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-8 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-chart-line mr-2"></i>Tendencia mensual</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper">
+                      <canvas id="grafica-tendencia-mensual"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-stethoscope mr-2"></i>Diagnósticos más frecuentes</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper hc-grafica-alta">
+                      <canvas id="grafica-diagnosticos"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-pills mr-2"></i>Medicamentos más usados</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper hc-grafica-alta">
+                      <canvas id="grafica-medicamentos"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-8 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-venus-mars mr-2"></i>Métodos anticonceptivos</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper hc-grafica-alta">
+                      <canvas id="grafica-metodos-anticonceptivos"></canvas>
+                    </div>
+                    <p class="text-muted small mt-2 mb-0">
+                      Puérperas aceptantes de método: <strong id="dato-puerperas-aceptantes">0</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-tooth mr-2"></i>Salud bucal</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper">
+                      <canvas id="grafica-salud-bucal"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12 mb-4">
+                <div class="shadow card hc-card-grafica">
+                  <div class="card-header hc-card-header">
+                    <span class="hc-card-header-titulo"><i class="fa-solid fa-magnifying-glass-chart mr-2"></i>Detecciones</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="hc-grafica-wrapper hc-grafica-alta">
+                      <canvas id="grafica-detecciones"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+    <div data-layout="/partials/footer.html"></div>
+  <div data-layout="/partials/modales.html"></div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/lib/jquery/jquery.min.js"></script>
+  <script src="/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/lib/ionicons/ionicons.js"></script>
+  <script src="/js/popup.js"></script>
+
+  <script src="/lib/jquery.flot/jquery.flot.js"></script>
+  <script src="/lib/jquery.flot/jquery.flot.resize.js"></script>
+  <script src="/lib/chart.js/Chart.bundle.min.js"></script>
+  <script src="/lib/peity/jquery.peity.min.js"></script>
+
+  <script type="module" src="/js/estadisticas.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/clock.js"></script>
+</body>
+
+</html>
