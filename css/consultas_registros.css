@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Historial de consultas (módulo de consulta de registros)
-   Estilos propios de esta página. La base (tarjetas, formularios, tipografía)
-   viene de bootstrap.min.css + consulta_externa.css; aquí solo se ajusta lo
-   que ese par de hojas no cubre. Paleta tomada de azia.css (--primary:
-   #3366ff, --dark: #3b4863/#1c273c, --secondary: #7987a1, bordes #cdd4e0)
-   para que no se note la costura entre hojas.
-   ========================================================================== */
 
 :root {
   --hc-primario: #3366ff;
@@ -18,10 +10,7 @@
 }
 
 /* --------------------------------------------------------------------
-   Encabezado de la sección. El título va en az-dashboard-title (igual
-   que en las demás páginas) y el reloj (#informacion-fecha) vuelve a su
-   lugar de siempre a la derecha; solo se le agrega un acento visual y
-   una línea divisoria para separarlo del resto del contenido.
+  Encabezado de la sección.
    -------------------------------------------------------------------- */
 #seccion-bienvenida.az-dashboard-one-title {
   padding-bottom: 1.1rem;
@@ -419,10 +408,7 @@
 
 
 /* --------------------------------------------------------------------
-   Selector de módulos (pantalla de Consultas, Jefe de Jurisdicción):
-   mismo diseño que los botones del menú principal del header (rectángulo
-   con borde punteado, relleno azul institucional solo en el activo) en
-   vez del estilo plano por defecto de Bootstrap .nav-pills.
+  Selector de módulos (pantalla de Consultas, Jefe de Jurisdicción):
    -------------------------------------------------------------------- */
 .hc-selector-modulos {
   gap: 0.5rem;

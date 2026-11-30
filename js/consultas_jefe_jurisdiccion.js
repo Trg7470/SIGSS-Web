@@ -12,8 +12,6 @@ const BASE_API = "http://localhost:3000/api";
 const URL_EXPORTAR = `${BASE_API}/documentos/exportar`;
 const URL_PRESTADORES = `${BASE_API}/prestadores`;
 const LIMITE_POR_PAGINA = 10;
-
-// Módulos que sí tienen Nota Médica asociada (ver construir_fila más abajo).
 const MODULOS_CON_NOTA_MEDICA = ["consulta-externa", "planificacion-familiar", "salud-bucal"];
 
 function url_historial(modulo) {
@@ -211,8 +209,7 @@ function construir_boton_exportar(registro, tipo_salida, texto, etiqueta, format
     boton.dataset.idConsulta = registro.id_consulta;
     boton.dataset.tipoSalida = tipo_salida;
     if (formato) boton.dataset.formato = formato;
-    // Para armar el nombre de descarga en el cliente:
-    // Apellido_Paterno_Apellido_Materno_Modulo_FechaConsulta.
+
     boton.dataset.apellidoPaterno = registro.apellido_paterno || "";
     boton.dataset.apellidoMaterno = registro.apellido_materno || "";
     boton.dataset.fecha = registro.fecha || "";

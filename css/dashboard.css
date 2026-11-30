@@ -1,7 +1,4 @@
-/*
- * Azia v1.0.0 - versión optimizada para dashboard.html / dashboard.js
- * Contiene únicamente los estilos utilizados. Original: BootstrapDash.
- */
+
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900");
 @import url("https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800");
 @import url("https://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800");
@@ -1000,14 +997,7 @@ body {
   }
 }
 
-/* FIX: el selector debe apuntar solo al <details> de PRIMER nivel
-   (el hijo directo de .nav-item, es decir "Módulos"), no a
-   cualquier <details> anidado dentro de él. Con un espacio en vez
-   de ">" aquí, la barrita/el color de "activo" se aplicaba a los
-   tres grupos anidados (Consulta Externa, Salud Bucal,
-   Planificación Familiar) al mismo tiempo en vez de solo al que
-   corresponde, y la barra horizontal de escritorio terminaba
-   cruzando el texto de los demás módulos. */
+/* FIX */
 .az-header-menu .nav-item.active > details > summary.nav-link {
   color: #5b47fb;
 }
@@ -1419,20 +1409,12 @@ body {
 }
 
 @media (min-width: 992px) {
-  /* Asegura ancho suficiente para el contenedor de "Módulos".
-     Se amplió de 220px a 300px porque, al poner el texto en
-     negrita (más ancho que antes), "Planificación Familiar" y
-     "Consulta Externa" ya no cabían en una sola línea pese al
-     "white-space: nowrap" de arriba, y el texto se veía partido
-     en 2-3 líneas (el "bug" en Salud Bucal, Detecciones, etc.). */
+
   #submenu-modulos {
     min-width: 300px;
   }
 
-  /* Los <details> de segundo nivel (Consulta Externa, Salud Bucal,
-     Planificación Familiar) deben posicionar su propio flyout
-     relativo a sí mismos, no heredar el "position: relative" del
-     primer nivel sin más */
+  /* Los <details> de segundo nivel*/
   #submenu-modulos > details {
     position: relative;
   }
@@ -1455,7 +1437,7 @@ body {
 }
 
 /* =========================================================
-   MEJORAS VISUALES: panel "Módulos" y su flyout de 2do nivel
+  MEJORAS VISUALES: panel "Módulos" y su flyout de 2do nivel
    ========================================================= */
 
 @media (min-width: 992px) {
@@ -1543,31 +1525,18 @@ body {
 }
 
 /* =========================================================
-   ANCHO DEL SUBMENÚ "REPORTES" (Hoja diaria)
-   ---------------------------------------------------------
-   "Reportes" es un <details> de primer nivel (como "Módulos"),
-   así que su .az-menu-sub hereda el min-width: 200px genérico
-   de la regla general de arriba. Igual que #submenu-modulos ya
-   tiene su propio min-width, aquí se le da uno más ancho a
-   #submenu-reportes sin tocar la regla genérica (que también
-   usan los flyouts de 3er nivel dentro de "Módulos").
+  ANCHO DEL SUBMENÚ "REPORTES" (Hoja diaria)
+  ---------------------------------------------------------
    ========================================================= */
 @media (min-width: 992px) {
   #submenu-reportes {
-    /* Mismo ancho que los submenús de tercer nivel (Registrar
-       consulta / Consultar registros dentro de cada módulo),
-       que usan el min-width genérico de .az-menu-sub (200px). */
     min-width: 200px;
   }
 }
 
 /* =========================================================
-   MEJORAS VISUALES: panel "Reportes"
-   ---------------------------------------------------------
-   Mismo tratamiento visual que #submenu-modulos (bordes
-   redondeados, sombra, fila resaltada en hover/activo, mismo
-   tamaño y fuente de texto) para que ambos paneles de primer
-   nivel se vean consistentes.
+  MEJORAS VISUALES: panel "Reportes"
+  ---------------------------------------------------------
    ========================================================= */
 @media (min-width: 992px) {
 
@@ -1607,17 +1576,7 @@ body {
 }
 
 /* =========================================================
-   TIPOGRAFÍA UNIFORME EN TODOS LOS NIVELES DE SUBMENÚ
-   ---------------------------------------------------------
-   Antes cada nivel se veía un poco distinto (Módulos, cada
-   módulo dentro de Módulos, Registrar/Consultar dentro de cada
-   módulo, y Hoja diaria dentro de Reportes). Ahora toda fila
-   dentro de cualquier .az-menu-sub usa el mismo tamaño y el
-   mismo estilo en negritas y color negro que ya tenía
-   "Módulos -> Consulta Externa -> Consultar registros".
-   La especificidad de .active y de [open] (definidas arriba,
-   con ID) sigue ganando, así que el resaltado morado al pasar
-   el cursor o al estar en la página activa se conserva igual.
+  TIPOGRAFÍA UNIFORME EN TODOS LOS NIVELES DE SUBMENÚ
    ========================================================= */
 @media (min-width: 992px) {
   .az-menu-sub .nav-link,
@@ -1629,12 +1588,8 @@ body {
 }
 
 /* =========================================================
-   BOTONES DEL MENÚ PRINCIPAL (Home, Módulos, Reportes,
-   Pacientes): rectángulo con borde punteado, y relleno en azul
-   -el mismo #104787 de la línea/título "SERVICIOS DE SALUD DE
-   DURANGO" que ya se usa desde el login- solo cuando ESE módulo
-   está seleccionado (página actual). Si no está seleccionado,
-   se queda únicamente con el borde punteado, como ahora.
+  BOTONES DEL MENÚ PRINCIPAL (Home, Módulos, Reportes,
+  Pacientes)
    ========================================================= */
 @media (min-width: 992px) {
 
@@ -1684,21 +1639,8 @@ body {
 }
 
 /* =========================================================
-   BOTÓN ACTIVO EN EL MENÚ PRINCIPAL (Home, Módulos, Reportes,
-   Pacientes)
-   ---------------------------------------------------------
-   Solo cuando ese elemento de primer nivel es el que está
-   seleccionado (la página actual, o el grupo que contiene a la
-   página actual, como "Módulos" cuando se está en Consulta
-   Externa): se dibuja como un botón rectangular con borde
-   punteado y relleno azul, igual que el tono institucional del
-   encabezado "Servicios de Salud de Durango". El texto e ícono
-   se invierten a blanco porque el azul es un fondo oscuro.
-   Si el elemento NO está activo, se queda exactamente como
-   estaba antes (sin fondo, sin borde).
-
-   El color del relleno vive en --az-azul-activo: cambia solo
-   este valor si el azul institucional exacto es otro.
+  BOTÓN ACTIVO EN EL MENÚ PRINCIPAL (Home, Módulos, Reportes,
+  Pacientes)---------------------------------------------------------
    ========================================================= */
 :root {
   --az-azul-activo: #1a5fa6;
@@ -1730,7 +1672,7 @@ body {
   }
 
   /* Se oculta la barra inferior morada que antes marcaba el
-     activo, porque ahora el propio botón azul ya indica cuál
+    activo, porque ahora el propio botón azul ya indica cuál
      está seleccionado (si se deja, se verían los dos a la vez) */
   .az-header-menu .nav-item.active > .nav-link::before,
   .az-header-menu .nav-item.active > details > summary.nav-link::before {
@@ -1739,14 +1681,8 @@ body {
 }
 
 /* =========================================================
-   CONTORNOS/DIVISIONES EN AZUL (como en el login)
-   ---------------------------------------------------------
-   Las líneas que separan el encabezado del contenido, el pie
-   de página, y el panel del menú móvil usaban un gris neutro
-   genérico de la plantilla. Se cambian al mismo azul
-   institucional (#104787) que ya se usa en la franja de
-   "Servicios de Salud de Durango" desde el login, para que el
-   dashboard se sienta parte del mismo diseño.
+  CONTORNOS/DIVISIONES EN AZUL (como en el login)
+  ---------------------------------------------------------
    ========================================================= */
 
 /* Línea bajo el encabezado (SIGSS, menú, perfil). */
@@ -1772,11 +1708,8 @@ body {
 }
 
 /* =========================================================
-   DASHBOARD: "Acerca de SIGSS" y preguntas frecuentes.
-   ---------------------------------------------------------
-   Tema claro: tarjeta blanca, texto en el azul institucional,
-   con una franja de acento de color arriba de cada tarjeta
-   para que no se vean planas.
+  DASHBOARD: "Acerca de SIGSS" y preguntas frecuentes.
+  ---------------------------------------------------------
    ========================================================= */
 
 #seccion-acerca-sigss,
@@ -1848,7 +1781,7 @@ body {
 }
 
 /* =========================================================
-   FAQ: fila con ícono + texto + flecha, en vez de solo texto
+  FAQ: fila con ícono + texto + flecha, en vez de solo texto
    ========================================================= */
 
 .faq-pregunta {
@@ -1879,8 +1812,8 @@ body {
 }
 
 /* =========================================================
-   Efecto de "levantarse" al pasar el cursor sobre las 3
-   tarjetas, para que se sientan más vivas.
+  Efecto de "levantarse" al pasar el cursor sobre las 3
+  tarjetas, para que se sientan más vivas.
    ========================================================= */
 #seccion-acerca-sigss,
 #seccion-preguntas-frecuentes {
@@ -1957,9 +1890,7 @@ body {
 @media (max-width: 560px) { #seccion-identidad-institucional { padding: 20px 14px; } .sigss-identidad-encabezado { margin-bottom: 16px; } }
 
 /* =========================================================
-   ENCABEZADO (header.html): más alto, logo más grande, y la
-   misma franja de acento en degradado que ya usan las tarjetas
-   del dashboard, en vez del borde azul plano de antes.
+   ENCABEZADO (header.html)
    ========================================================= */
 
 .az-header {
@@ -2028,7 +1959,7 @@ body {
 }
 
 /* Paneles desplegables (notificaciones, perfil) con el mismo
-   radio redondeado que el resto de las tarjetas del dashboard,
+  radio redondeado que el resto de las tarjetas del dashboard,
    solo en escritorio (en móvil ocupan toda la pantalla). */
 @media (min-width: 576px) {
   .az-header-notification .dropdown-menu,
@@ -2038,15 +1969,11 @@ body {
 }
 
 /* =========================================================
-   PIE DE PÁGINA (footer.html): antes era una sola línea de
-   texto, muy "solita". Ahora tiene marca, datos de contacto
-   (teléfono y enlace a Maps) y el texto de la unidad, con el
-   mismo lenguaje visual del resto del rediseño (azul
-   institucional, franja de acento en degradado arriba).
+  PIE DE PÁGINA (footer.html)
    ========================================================= */
 
 /* Antes el footer estaba oculto en móvil (display:none) y con
-   una altura fija de 40px; ahora se ve en cualquier tamaño y
+  una altura fija de 40px; ahora se ve en cualquier tamaño y
    crece según su contenido. */
 #seccion-pie-pagina.az-footer {
   display: block;

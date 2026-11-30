@@ -1,21 +1,3 @@
-/*
- * SIGSS | Planificación familiar (SINBA-SIS-CAPF-P)
- * ---------------------------------------------------------
- * Se carga DESPUÉS de dashboard.css, al que complementa — no repite
- * nada de lo que dashboard.css ya resuelve (header, menú "Módulos",
- * dropdowns, tipografía base, reset, etc.). Solo aporta:
- *   1. Variables propias de los formularios SIGSS.
- *   2. Ajustes de scroll / fondo de página específicos de esta vista.
- *   3. El acento de color en los títulos de módulo (.az-dashboard-title).
- *   4. El modal genérico (#modal_generico / .modal-sigss).
- *   5. El tema propio de este formulario: rejilla CSS Grid de 12
- *      columnas, diagnósticos CIE-10, referencias y seguimiento.
- *      (A diferencia de Consulta Externa, aquí NO se reusa el mismo
- *      ".sigss-formulario" de consulta_externa.css porque el layout
- *      de columnas es distinto — por eso esta hoja define su propia
- *      versión de ".sigss-formulario > .card" etc. No cargar las dos
- *      hojas de formulario en la misma página.)
- */
 
 :root {
   --sigss-primary: #3366ff;
@@ -71,10 +53,8 @@ body {
 }
 
 /* =========================================================
-   MODAL GENÉRICO SIGSS  (#modal_generico)
-   ---------------------------------------------------------
-   La estructura (.modal, .modal-dialog, .fade, .show) viene de
-   bootstrap.min.css. Aquí solo va la apariencia SIGSS.
+  MODAL GENÉRICO SIGSS  (#modal_generico)
+  --------------------------------------------------------
    ========================================================= */
 
 /* ---------- Fondo oscuro ---------- */
@@ -317,14 +297,12 @@ body {
 }
 
 /* =========================================================
-   PLANIFICACIÓN FAMILIAR | Tema propio del formulario
-   ---------------------------------------------------------
-   Tarjetas en rejilla de 12 columnas, diagnósticos CIE-10,
-   referencias y seguimiento.
+  PLANIFICACIÓN FAMILIAR | Tema propio del formulario
+  ---------------------------------------------------------
    ========================================================= */
 
 /* =========================================================
-   Tarjetas / secciones
+  Tarjetas / secciones
    ========================================================= */
 
 .sigss-formulario > .card {
@@ -368,9 +346,9 @@ body {
 }
 
 /* =========================================================
-   Rejilla base: 12 columnas
-   Cada .form-row (y .diagnosticos) ocupa todo el ancho; dentro,
-   las columnas col-md-* de Bootstrap reparten el espacio.
+  Rejilla base: 12 columnas
+  Cada .form-row (y .diagnosticos) ocupa todo el ancho; dentro,
+  las columnas col-md-* de Bootstrap reparten el espacio.
    ========================================================= */
 
 .sigss-formulario > .card > .card-body {
@@ -395,8 +373,8 @@ body {
 }
 
 /* Un .form-group que en realidad agrupa varias filas (p. ej. el
-   bloque "Diagnóstico", que contiene tres .form-row A/B/C) no es
-   un campo individual: debe ocupar el ancho completo en vez de
+  bloque "Diagnóstico", que contiene tres .form-row A/B/C) no es
+  un campo individual: debe ocupar el ancho completo en vez de
    comprimirse a 4 columnas junto con sus filas internas. */
 .sigss-formulario > .card > .card-body > .form-group:has(> .form-row) {
   grid-column: 1 / -1;
@@ -413,7 +391,7 @@ body {
 }
 
 /* =========================================================
-   Filas de campos (Bootstrap form-row)
+  Filas de campos (Bootstrap form-row)
    ========================================================= */
 
 .form-row {
@@ -429,12 +407,7 @@ body {
   padding-left: 8px;
 }
 
-/* Fila de "Implante subdérmico a/b, DIU, DIU medicado, Quirúrgico":
-   Bootstrap la reparte en 5 columnas col-md-2 (16.66% cada una, con
-   flex-shrink: 0), así que nunca ceden espacio y el texto del select
-   se recorta contra la flechita, sin importar qué tan angosta quede
-   la tarjeta. Se reemplaza ese reparto por una rejilla que ajusta el
-   número de columnas según el espacio disponible. */
+/* Fila de "Implante subdérmico a/b, DIU, DIU medicado, Quirúrgico" */
 .form-row:has(#metodo-diu) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -541,7 +514,7 @@ select.form-control {
 }
 
 /* =========================================================
-   input-group: el input y su unidad siempre en una fila
+  input-group: el input y su unidad siempre en una fila
    ========================================================= */
 
 .container .input-group {
@@ -591,7 +564,7 @@ select.form-control {
 }
 
 /* =========================================================
-   Diagnósticos CIE-10 (A, B y C)
+  Diagnósticos CIE-10 (A, B y C)
    ========================================================= */
 
 .diagnosticos {
@@ -667,16 +640,8 @@ select.form-control {
 }
 
 /* =========================================================
-   Referencia y Contrarreferencia
-   ---------------------------------------------------------
-   En el HTML real, "Referido por / Contrarreferido" y
-   "Referido a / Nivel / Especialidad" van en DOS .form-row
-   independientes (sin anidar), con columnas Bootstrap
-   (col-md-6 y col-md-4). Cada .form-row ya ocupa el ancho
-   completo dentro de la rejilla del card-body (regla general
-   de arriba) y, dentro de cada una, Bootstrap reparte sus
-   columnas con flexbox normalmente. Aquí solo se ajusta la
-   alineación vertical del texto "Referido a".
+  Referencia y Contrarreferencia
+  ---------------------------------------------------------
    ========================================================= */
 
 #referencias .form-group:has(#referido-a) {
@@ -707,7 +672,7 @@ select.form-control {
 }
 
 /* =========================================================
-   Seguimiento y botonera
+  Seguimiento y botonera
    ========================================================= */
 
 #seguimiento > .card-body {
@@ -794,7 +759,7 @@ select.form-control {
 }
 
 /* =========================================================
-   Tablet (≤ 991px)
+  Tablet (≤ 991px)
    ========================================================= */
 
 @media (max-width: 991.98px) {
@@ -814,7 +779,7 @@ select.form-control {
 }
 
 /* =========================================================
-   Móvil (≤ 575px)
+  Móvil (≤ 575px)
    ========================================================= */
 
 @media (max-width: 575.98px) {

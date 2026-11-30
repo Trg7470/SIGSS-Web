@@ -516,8 +516,6 @@ function validar_decimales() {
 }
 
 
-
-
 const CAMPOS_ITS_OBLIGATORIOS = [
     "its-grupo-poblacional",
     "its-resultado-b24x",
@@ -720,7 +718,6 @@ async function cargar_datos() {
         return false;
     }
 }
-
 
 
 async function registrar_consulta() {

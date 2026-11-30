@@ -1,16 +1,3 @@
-/*
- * SIGSS | Estilos específicos de formularios (Consulta Externa y similares)
- * ---------------------------------------------------------
- * Se carga DESPUÉS de dashboard.css, al que complementa — no repite
- * nada de lo que dashboard.css ya resuelve (header, menú "Módulos",
- * dropdowns, tipografía base, reset, etc.). Solo aporta:
- *   1. Variables propias de los formularios SIGSS.
- *   2. El acento de color en los títulos de módulo (.az-dashboard-title).
- *   3. El color de selección de texto.
- *   4. Los formularios dentro de .sigss-formulario.
- *   5. El modal genérico (#modal_generico / .modal-sigss).
- */
-
 :root {
   --sigss-primary: #3366ff;
   --sigss-primary-dark: #244fe0;
@@ -25,9 +12,9 @@
   --sigss-shadow: 0 3px 14px rgba(28, 39, 60, .06);
 }
 
-/* ---------- Acento de color en el título de cada módulo ---------- */
-/* dashboard.css ya define .az-dashboard-title (tamaño, peso, color);
-   aquí solo se le agrega la barrita de color a la izquierda. */
+body {
+  background-color: #f4f5f8;
+}
 
 .az-dashboard-title {
   position: relative;
@@ -53,12 +40,7 @@
 }
 
 /* =========================================================
-   FORMULARIOS SIGSS  (consulta externa y similares)
-   ---------------------------------------------------------
-   Todo lo de esta sección se aplica solo dentro de:
-     <div id="contenedor-modulos" class="sigss-formulario">
-   Así no afecta a las tarjetas que el dashboard genera por JS
-   ni a los modales/popup.
+  FORMULARIOS SIGSS 
    ========================================================= */
 
 /* ---------- Tarjetas / secciones ---------- */
@@ -104,6 +86,11 @@
   width: 3px;
   border-radius: 2px;
   background: var(--sigss-primary);
+}
+
+.sigss-formulario > .card > p.text-muted.small {
+  margin: 0;
+  padding: 14px 24px 0;
 }
 
 /* ---------- Cuerpo de cada sección ---------- */
@@ -208,6 +195,44 @@
 .was-validated .sigss-formulario .form-control:valid {
   border-color: #3bb001;
   background-image: none;
+}
+
+.sigss-formulario .sb-check {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+
+.sigss-formulario .sb-check .custom-control {
+  padding-left: 1.75rem;
+}
+
+.sigss-formulario .custom-control-label {
+  margin: 0;
+  color: #3b4863;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.sigss-formulario .custom-control-label::before,
+.sigss-formulario .custom-control-label::after {
+  top: .16rem;
+}
+
+.sigss-formulario .custom-control-input:checked ~ .custom-control-label::before {
+  border-color: var(--sigss-primary);
+  background-color: var(--sigss-primary);
+}
+
+.sigss-formulario .custom-control-input:focus ~ .custom-control-label::before {
+  box-shadow: 0 0 0 3px var(--sigss-focus);
+}
+
+.sigss-formulario .custom-control-input:disabled ~ .custom-control-label {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 /* ---------- Filas de campos ---------- */
@@ -449,6 +474,10 @@
     padding: 17px 18px;
   }
 
+  .sigss-formulario > .card > p.text-muted.small {
+    padding: 10px 18px 0;
+  }
+
   .sigss-formulario > .card > .card-body {
     padding: 18px;
   }
@@ -468,12 +497,7 @@
 }
 
 /* =========================================================
-   MODAL GENÉRICO SIGSS  (#modal_generico)
-   ---------------------------------------------------------
-   La estructura (.modal, .modal-dialog, .fade, .show) viene de
-   bootstrap.min.css. Aquí solo va la apariencia SIGSS, y los
-   controles del modal se estilizan aparte porque quedan fuera
-   de .sigss-formulario.
+  MODAL GENÉRICO SIGSS  (#modal_generico)
    ========================================================= */
 
 /* ---------- Fondo oscuro ---------- */
@@ -712,5 +736,41 @@
 
   .modal-sigss-footer .btn {
     width: 100%;
+  }
+}
+
+.hc-card-filtros .card-body {
+  padding: 1.75rem;
+}
+
+.hc-fila-botones {
+  margin-top: 0.5rem;
+  margin-right: 0;
+  margin-left: 0;
+  margin-bottom: 0.5rem;
+  padding-top: 0.75rem;
+  padding-right: 0.75rem;
+  border-top: 1px dashed var(--hc-borde, #e4e9f2);
+}
+
+.hc-fila-botones .btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 575.98px) {
+  .hc-fila-botones {
+    flex-direction: column-reverse;
+  }
+
+  .hc-fila-botones .btn {
+    width: 100%;
+    justify-content: center;
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .hc-fila-botones .btn:first-child {
+    margin-bottom: 0;
   }
 }

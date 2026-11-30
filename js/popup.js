@@ -3,8 +3,6 @@ let modalPopup = null;
 let elementoConFocoAnterior = null;
 let resolverConfirmacion = null;
 
-// Para que el popup de "carga" siempre se vea al menos un ratito, aunque
-// la operación real haya sido instantánea.
 let tiempoMostradoPopup = null;
 let tipoPopupActual = null;
 let temporizadorCierrePendiente = null;
@@ -87,8 +85,6 @@ function mostrarPopup({
 
     resolverPopup(false);
 
-    // Cualquier cierre diferido de un popup anterior ya no aplica: este es
-    // un popup nuevo con su propio conteo de tiempo mínimo.
     if (temporizadorCierrePendiente !== null) {
         clearTimeout(temporizadorCierrePendiente);
         temporizadorCierrePendiente = null;
@@ -180,8 +176,6 @@ function confirmarPopup() {
 function cerrarPopup() {
     if (!modalPopup || !modalPopup.classList.contains("show")) return;
 
-    // Ya hay un cierre programado esperando el mínimo de carga; no hacer
-    // nada más (evita que un Escape o un doble clic lo cierre antes de hora).
     if (temporizadorCierrePendiente !== null) return;
 
     if (tipoPopupActual === "carga" && tiempoMostradoPopup !== null) {

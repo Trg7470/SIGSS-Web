@@ -1,8 +1,3 @@
-/* ==================================================
-   Expediente del paciente — estilos propios
-   Complementa dashboard.css / consulta_externa.css,
-   reutiliza las variables y clases hc-* ya existentes.
-   ================================================== */
 
 /* Encabezado: título + acciones en la misma fila */
 .hc-expediente-encabezado {

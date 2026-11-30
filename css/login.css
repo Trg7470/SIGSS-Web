@@ -1,11 +1,4 @@
-/* ==========================================================
-   SIGSS - LOGIN & HEADER
-   CSS Moderno, Estructurado y Flexible (+25% Header)
-   ========================================================== */
 
-/* ----------------------------------------------------------
-   1. VARIABLES DE TEMA
-   ---------------------------------------------------------- */
 :root {
   /* Colores Principales */
   --color-primary: #1a0b8d;
@@ -31,12 +24,12 @@
   --radius: 8px;
   --transition: 0.2s ease-in-out;
   --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 
-                 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+              0 8px 10px -6px rgba(0, 0, 0, 0.01);
   --shadow-header: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
 /* ----------------------------------------------------------
-   2. RESET Y ESTRUCTURA BASE
+  2. RESET Y ESTRUCTURA BASE
    ---------------------------------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -280,7 +273,7 @@
 }
 
 /* ----------------------------------------------------------
-   6. RESPONSIVE DESIGN (MEDIA QUERIES)
+  6. RESPONSIVE DESIGN (MEDIA QUERIES)
    ---------------------------------------------------------- */
 
 @media (max-width: 576px) {
@@ -329,15 +322,7 @@
 }
 
 /* ----------------------------------------------------------
-   7. PIE DE PÁGINA (footer.html)
-   ---------------------------------------------------------
-   Mismo partial /partials/footer.html que carga el dashboard
-   (data-layout + /js/layout.js), aquí con su propia hoja de
-   estilos: el login no carga dashboard.css ni bootstrap, así
-   que estas reglas son autosuficientes y usan las variables
-   de este archivo (--color-az-blue, etc.) en vez de las del
-   dashboard. .az-body ya es flex-column con .az-signin-wrapper
-   en flex:1, así que el footer queda pegado abajo sin más.
+  7. PIE DE PÁGINA (footer.html)
    ---------------------------------------------------------- */
 .az-footer {
   position: relative;

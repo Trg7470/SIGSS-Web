@@ -1,6 +1,3 @@
-/* SIGSS | Informe Mensual — reaprovecha las clases hc-* / az-* compartidas
-   (card-header colapsable, botones, etc. definidas en dashboard.css /
-   consultas_registros.css); aquí solo el mensaje de resultado (prefijo .im-). */
 
 .im-mensaje {
     margin-top: 16px;
