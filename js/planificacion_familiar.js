@@ -8,6 +8,9 @@ import {
 } from "./utils.js";
 const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
 
+let Paciente;
+let formulario_modificado = false;
+
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
         mostrarPopup({
@@ -21,10 +24,78 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     document.getElementById("titulo-bienvenida").textContent = `Planificación familiar`;
     document.getElementById("descripcion-bienvenida").textContent = `Módulo de registro de consultas y atenciones de planificación familiar.`;
+    configurar_deteccion_cambios();
+    configurar_confirmacion_salida();
+    configurar_cancelar_busqueda_paciente();
     seleccionar_paciente(Usuario);
 });
 
-let Paciente;
+function configurar_deteccion_cambios() {
+    const contenedor = document.getElementById("contenedor-modulos");
+
+    if (!contenedor) return;
+
+    const marcar = () => { formulario_modificado = true; };
+
+    contenedor.addEventListener("input", marcar);
+    contenedor.addEventListener("change", marcar);
+}
+
+function configurar_confirmacion_salida() {
+    document.addEventListener("click", async evento => {
+        const enlace = evento.target.closest(
+            "#logo-sigss, #logo-sigss-movil, #menu-principal a"
+        );
+
+        if (!enlace || !enlace.href || !formulario_modificado) return;
+
+        evento.preventDefault();
+
+        const confirmar = await mostrarPopup({
+            tipo: "advertencia",
+            titulo: "Salir del formulario",
+            mensaje:
+                "Tienes información capturada sin guardar en este formulario. Si sales, se perderá y no se podrá deshacer. ¿Deseas continuar?",
+            confirmar: true,
+            textoConfirmar: "Sí, salir",
+            textoCancelar: "Seguir capturando"
+        });
+
+        if (!confirmar) return;
+
+        formulario_modificado = false;
+
+        window.location.href = enlace.href;
+    });
+}
+
+function configurar_cancelar_busqueda_paciente() {
+    const boton_cancelar = document.querySelector(
+        '#modal_generico .modal-sigss-footer [data-dismiss="modal"]'
+    );
+
+    if (!boton_cancelar) return;
+
+    boton_cancelar.addEventListener("click", async evento => {
+        evento.preventDefault();
+        evento.stopPropagation();
+
+        const confirmar = await mostrarPopup({
+            tipo: "advertencia",
+            titulo: "Cancelar búsqueda de paciente",
+            mensaje: "¿Estás seguro de cancelar? Se te redirigirá al panel principal.",
+            confirmar: true,
+            textoConfirmar: "Sí, cancelar",
+            textoCancelar: "Seguir buscando"
+        });
+
+        if (!confirmar) return;
+
+        window.modal_manager.cerrar("modal_generico");
+
+        window.location.href = "/pages/dashboard/dashboard.html";
+    });
+}
 
 function seleccionar_paciente(usuario) {
     window.modal_manager.mostrar({
@@ -187,7 +258,7 @@ function configurar_busqueda_diagnosticos(id) {
 
             const data = await response.json();
 
-            if (mi_solicitud !== solicitud_actual) return; // llegó una búsqueda más reciente, se descarta esta
+            if (mi_solicitud !== solicitud_actual) return;
 
             if (!response.ok) {
                 throw new Error(data.message || mensaje_por_estado(response.status));
@@ -233,7 +304,6 @@ function configurar_busqueda_diagnosticos(id) {
     });
 }
 
-// Obtiene la fecha de nacimiento de la CURP.
 function obtener_fecha_nacimiento_curp(curp) {
     const coincidencia = curp?.toUpperCase().match(/^[A-Z]{4}(\d{2})(\d{2})(\d{2})[HM]/);
 
@@ -257,7 +327,6 @@ function obtener_fecha_nacimiento_curp(curp) {
     return fecha;
 }
 
-// Calcula la edad completa a la fecha de consulta.
 function calcular_edad(fecha_nacimiento, fecha_consulta) {
     const nacimiento = new Date(fecha_nacimiento);
     const consulta = new Date(`${fecha_consulta}T00:00:00`);
@@ -291,7 +360,6 @@ function calcular_edad(fecha_nacimiento, fecha_consulta) {
         : { edad: Math.floor(meses / 12), clave: "A" };
 }
 
-// Rellena los campos de edad automáticamente o permite capturarlos manualmente.
 function actualizar_edad() {
     const campo_edad = document.getElementById("edad");
     const campo_clave = document.getElementById("clave-edad");
@@ -337,7 +405,6 @@ function actualizar_edad() {
     campo_clave.disabled = true;
 }
 
-// Valida la edad antes de registrar la consulta.
 function validar_edad() {
     const campo_edad = document.getElementById("edad");
     const campo_clave = document.getElementById("clave-edad");
@@ -364,9 +431,6 @@ function validar_edad() {
 
             return true;
         }
-        // La CURP no permite calcular la edad (genérica, extranjera, fecha
-        // de consulta anterior al nacimiento, etc.): se permite capturarla
-        // a mano en vez de bloquear el registro.
     }
 
     const edad = campo_edad.value.trim();
@@ -394,8 +458,6 @@ document.getElementById("fecha-atencion").addEventListener("change", actualizar_
 
 async function cargar_datos() {
     try {
-        // Identificación de unidad y prestador: se autollenan con el perfil
-        // de la sesión (Usuario), igual que en consulta externa.
         document.getElementById("clues").value = Usuario.Clues;
         document.getElementById("nombre-unidad").value = Usuario.Nombre_Unidad;
         document.getElementById("curp-prestador").value = Usuario.Curp;
@@ -472,7 +534,6 @@ async function cargar_datos() {
 
         llenar_select("esquema-vacunacion", catalogos_json.esquema_vacunacion, "Id_Cat_Esquema_Vacunacion", e => `${e.Clave} | ${e.Nombre}`, "Selecciona una opción", true);
 
-        // Actualiza la edad al terminar de cargar el catálogo de claves.
         actualizar_edad();
 
         return true;
@@ -585,10 +646,6 @@ async function registrar_consulta() {
                 Primera_Vez: verificar_nulo("diagnostico-c-primera-vez")
             }
         ],
-        // PENDIENTE: falta la tabla para los datos propios de Planificación
-        // Familiar (puérpera aceptante, métodos entregados, implante
-        // subdérmico, anticoncepción de emergencia, alta por azoospermia).
-        // No existe todavía en esquema_SIGSS_MySQL.sql — ver aviso en el chat.
         planificacion_familiar: {
             Puerpera_Aceptante: verificar_nulo("puerpera-aceptante"),
             Anticoncepcion_Emergencia: verificar_nulo("anticoncepcion-emergencia"),
@@ -644,6 +701,8 @@ async function registrar_consulta() {
         }
 
         const resultado = await response.json();
+
+        formulario_modificado = false;
 
           mostrarPopup({
             tipo: "exito",
@@ -714,7 +773,7 @@ boton_registrar.addEventListener("click", async () => {
             mensaje: "Por favor espera mientras se registra la consulta.",
             boton: false
         });
-        await new Promise(resolve => setTimeout(resolve, 2000)); // Simula un retraso para mostrar el popup de carga.
+        await new Promise(resolve => setTimeout(resolve, 2000));
         await registrar_consulta();
 
     } catch (error) {
@@ -730,4 +789,22 @@ boton_registrar.addEventListener("click", async () => {
     } finally {
         boton_registrar.disabled = false;
     }
+});
+
+document.getElementById("cancelar").addEventListener("click", async () => {
+    const confirmar = await mostrarPopup({
+        tipo: "advertencia",
+        titulo: "Cancelar registro",
+        mensaje:
+            "¿Estás seguro de cancelar? Se perderá la información capturada y se te redirigirá al panel principal.",
+        confirmar: true,
+        textoConfirmar: "Sí, cancelar",
+        textoCancelar: "Seguir capturando"
+    });
+
+    if (!confirmar) return;
+
+    formulario_modificado = false;
+
+    window.location.href = "/pages/dashboard/dashboard.html";
 });

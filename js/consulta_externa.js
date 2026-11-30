@@ -8,6 +8,9 @@ import {
 } from "./utils.js";
 const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
 
+let Paciente;
+let formulario_modificado = false;
+
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
         mostrarPopup({
@@ -21,10 +24,78 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     document.getElementById("titulo-bienvenida").textContent = `Consulta externa`;
     document.getElementById("descripcion-bienvenida").textContent = `Módulo de registro de consultas externas.`;
+    configurar_deteccion_cambios();
+    configurar_confirmacion_salida();
+    configurar_cancelar_busqueda_paciente();
     seleccionar_paciente();
 });
 
-let Paciente;
+function configurar_deteccion_cambios() {
+    const contenedor = document.getElementById("contenedor-modulos");
+
+    if (!contenedor) return;
+
+    const marcar = () => { formulario_modificado = true; };
+
+    contenedor.addEventListener("input", marcar);
+    contenedor.addEventListener("change", marcar);
+}
+
+function configurar_confirmacion_salida() {
+    document.addEventListener("click", async evento => {
+        const enlace = evento.target.closest(
+            "#logo-sigss, #logo-sigss-movil, #menu-principal a"
+        );
+
+        if (!enlace || !enlace.href || !formulario_modificado) return;
+
+        evento.preventDefault();
+
+        const confirmar = await mostrarPopup({
+            tipo: "advertencia",
+            titulo: "Salir del formulario",
+            mensaje:
+                "Tienes información capturada sin guardar en este formulario. Si sales, se perderá y no se podrá deshacer. ¿Deseas continuar?",
+            confirmar: true,
+            textoConfirmar: "Sí, salir",
+            textoCancelar: "Seguir capturando"
+        });
+
+        if (!confirmar) return;
+
+        formulario_modificado = false;
+
+        window.location.href = enlace.href;
+    });
+}
+
+function configurar_cancelar_busqueda_paciente() {
+    const boton_cancelar = document.querySelector(
+        '#modal_generico .modal-sigss-footer [data-dismiss="modal"]'
+    );
+
+    if (!boton_cancelar) return;
+
+    boton_cancelar.addEventListener("click", async evento => {
+        evento.preventDefault();
+        evento.stopPropagation();
+
+        const confirmar = await mostrarPopup({
+            tipo: "advertencia",
+            titulo: "Cancelar búsqueda de paciente",
+            mensaje: "¿Estás seguro de cancelar? Se te redirigirá al panel principal.",
+            confirmar: true,
+            textoConfirmar: "Sí, cancelar",
+            textoCancelar: "Seguir buscando"
+        });
+
+        if (!confirmar) return;
+
+        window.modal_manager.cerrar("modal_generico");
+
+        window.location.href = "/pages/dashboard/dashboard.html";
+    });
+}
 
 function seleccionar_paciente() {
     window.modal_manager.mostrar({
@@ -684,6 +755,8 @@ async function registrar_consulta() {
 
         const resultado = await response.json();
 
+        formulario_modificado = false;
+
         mostrarPopup({
             tipo: "exito",
             titulo: "Consulta registrada",
@@ -769,4 +842,22 @@ boton_registrar.addEventListener("click", async () => {
     } finally {
         boton_registrar.disabled = false;
     }
+});
+
+document.getElementById("cancelar").addEventListener("click", async () => {
+    const confirmar = await mostrarPopup({
+        tipo: "advertencia",
+        titulo: "Cancelar registro",
+        mensaje:
+            "¿Estás seguro de cancelar? Se perderá la información capturada y se te redirigirá al panel principal.",
+        confirmar: true,
+        textoConfirmar: "Sí, cancelar",
+        textoCancelar: "Seguir capturando"
+    });
+
+    if (!confirmar) return;
+
+    formulario_modificado = false;
+
+    window.location.href = "/pages/dashboard/dashboard.html";
 });

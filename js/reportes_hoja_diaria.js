@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             mensaje: "No fue posible recuperar los datos del usuario.",
             boton: true
         });
-        window.location.href = "../../index.html";
+        window.location.href = "../index.html";
         return;
     }
 
