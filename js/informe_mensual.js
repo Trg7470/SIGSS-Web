@@ -27,11 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("anio").value = new Date().getFullYear();
 });
 
-/**
- * Llena el <select> de módulos consultando al backend, para no tener
- * los nombres de los módulos hardcodeados dos veces (aquí y en el
- * servicio de Excel).
- */
 async function cargar_modulos() {
     const selector_modulo = document.getElementById("modulo");
     try {
@@ -59,11 +54,6 @@ async function cargar_modulos() {
     }
 }
 
-/**
- * Pide el Excel al backend y lo descarga, igual que
- * exportar_bitacora() en bitacora.js, usando el popup compartido
- * (carga → éxito/error) en vez de un mensaje aparte.
- */
 async function exportar_informe_mensual() {
     const modulo = document.getElementById("modulo").value;
     const mes = document.getElementById("mes").value;

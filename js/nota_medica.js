@@ -9,21 +9,15 @@ const BASE_API = "http://localhost:3000/api";
 const URL_NOTA_MEDICA = `${BASE_API}/modules/nota-medica/historial`;
 const URL_CATALOGOS = `${BASE_API}/data/catalogos.json`;
 
-// Id_Consulta que llega en la URL, ya sea al redirigir desde Registrar
-// Consulta recién guardada, o al entrar desde el botón "Ver/Generar nota
-// médica" del historial de consultas (consultas_registros.js) -- es la
-// misma pantalla para los dos casos, lo único que cambia es si la nota
-// ya existe o no.
 const parametros = new URLSearchParams(window.location.search);
 const id_consulta = parametros.get("id_consulta");
 
-let Nota = null;          // fila de vista_nota_medica para este Id_Consulta
-let modo_edicion = false; // true si Nota.id_nota_medica ya existía al cargar
+let Nota = null;
+let modo_edicion = false;
 
-// ---- Tratamiento estructurado (buscador contra Cat_Medicamentos) ----
-let tratamientos = [];            // lista de medicamentos ya agregados a esta nota
-let medicamento_elegido = null;   // resultado del buscador que se está por agregar
-let temporizador_busqueda = null; // debounce del input de búsqueda
+let tratamientos = [];
+let medicamento_elegido = null;
+let temporizador_busqueda = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
@@ -50,14 +44,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     await cargar_consulta();
 });
 
-/**
- * Trae la fila completa de vista_nota_medica para este Id_Consulta: header,
- * paciente, signos vitales, diagnóstico y, si la nota ya se había guardado
- * antes, también lo narrativo (motivo, padecimiento, exploración,
- * resultado, pronóstico, indicaciones generales) y el tratamiento. Si
- * id_nota_medica viene null, es la primera vez que se abre esta consulta
- * y el formulario arranca en blanco en esos campos.
- */
 async function cargar_consulta() {
     try {
         const [response, response_cat] = await Promise.all([
@@ -105,14 +91,12 @@ async function cargar_consulta() {
     }
 }
 
-/** Busca en un catálogo de catalogos.json por su llave Id_Cat_* y regresa el Nombre. */
 function resolver_catalogo(catalogo, llave_id, valor) {
     if (!Array.isArray(catalogo) || valor === null || valor === undefined) return "";
     const encontrado = catalogo.find(c => c[llave_id] === valor);
     return encontrado ? encontrado.Nombre : "";
 }
 
-/** "2026-11-19T00:00:00.000Z" / "2026-11-19" -> "19/11/2026". Vacío si no hay fecha. */
 function formatear_fecha_legible(valor) {
     if (!valor) return "";
     const iso = String(valor).slice(0, 10);
@@ -121,13 +105,11 @@ function formatear_fecha_legible(valor) {
     return `${dia}/${mes}/${anio}`;
 }
 
-/** Igual que arriba pero en formato "AAAA-MM-DD", para un <input type="date">. */
 function formatear_fecha_input(valor) {
     if (!valor) return "";
     return String(valor).slice(0, 10);
 }
 
-/** "HH:mm:ss" / "HH:mm" -> "HH:mm", para un <input type="time">. */
 function formatear_hora_input(valor) {
     if (!valor) return "";
     return String(valor).slice(0, 5);
@@ -141,7 +123,6 @@ function asignar(id, valor) {
 function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     const n = Nota;
 
-    // ---- Datos de la unidad y del paciente (autollenado, siempre de la consulta) ----
     asignar("nm-clues", n.clues);
     asignar("nm-nombre-unidad", n.nombre_unidad);
     asignar("nm-expediente", n.expediente);
@@ -158,7 +139,6 @@ function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     asignar("nm-medico", n.nombre_prestador);
     asignar("nm-cedula-profesional", n.cedula_profesional);
 
-    // ---- Signos vitales (autollenado) ----
     asignar("nm-peso", n.peso);
     asignar("nm-talla", n.talla);
     asignar("nm-imc", calcular_imc(n.peso, n.talla));
@@ -171,14 +151,11 @@ function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     asignar("nm-sat-o2", n.saturacion_oxigeno);
     asignar("nm-glucosa", n.glucosa_capilar);
 
-    // ---- Diagnóstico(s): solo el Nombre viene en la vista (sin Clave CIE-10) ----
     const diagnosticos = [n.diagnostico1, n.diagnostico2, n.diagnostico3]
         .filter(Boolean)
         .map(nombre => ` | ${nombre}`);
     asignar("nm-diagnosticos", diagnosticos.join("\n"));
 
-    // ---- Lo narrativo: viene de Notas_Medicas si ya se había guardado antes;
-    // si no, queda en blanco para que el médico lo capture por primera vez. ----
     asignar("nm-motivo-consulta", n.motivo_consulta);
     asignar("nm-padecimiento-actual", n.padecimiento_actual);
     asignar("nm-exploracion-fisica", n.exploracion_fisica);
@@ -186,9 +163,6 @@ function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     asignar("nm-pronostico", n.pronostico);
     asignar("nm-indicaciones-generales", n.indicaciones_generales);
 
-    // ---- Tratamiento estructurado: si la nota ya existía, viene en
-    // n.tratamientos (uno por fila de Nota_Medica_Tratamientos, con su
-    // Id_Cat_Medicamento) y se precarga tal cual para poder editarlo. ----
     tratamientos = Array.isArray(n.tratamientos)
         ? n.tratamientos.map(t => ({
             id_cat_medicamento: t.id_cat_medicamento,
@@ -205,12 +179,10 @@ function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     pintar_tabla_tratamientos();
 }
 
-/** Nombre a mostrar de un medicamento: nombre genérico + forma farmacéutica si la tiene. */
 function nombre_mostrable_medicamento(med) {
     return med.forma_farmaceutica ? `${med.nombre_generico} (${med.forma_farmaceutica})` : med.nombre_generico;
 }
 
-/** Repinta la tabla de medicamentos agregados a partir del arreglo `tratamientos`. */
 function pintar_tabla_tratamientos() {
     const tabla = document.getElementById("nm-tabla-tratamientos");
     const cuerpo = document.getElementById("nm-lista-tratamientos");
@@ -255,7 +227,6 @@ function pintar_tabla_tratamientos() {
     });
 }
 
-/** Pinta la lista de resultados del buscador de medicamentos bajo el input. */
 function pintar_resultados_medicamento(resultados) {
     const contenedor = document.getElementById("nm-resultados-medicamento");
     contenedor.replaceChildren();
@@ -277,7 +248,6 @@ function pintar_resultados_medicamento(resultados) {
     contenedor.style.display = "block";
 }
 
-/** El médico eligió un resultado del buscador: muestra los campos para capturar la dosis. */
 function elegir_medicamento(med) {
     medicamento_elegido = med;
     document.getElementById("nm-medicamento-elegido").textContent = nombre_mostrable_medicamento(med);
@@ -310,7 +280,6 @@ document.getElementById("nm-buscar-medicamento").addEventListener("input", (even
     }, 300);
 });
 
-// Cierra la lista de resultados si se hace click fuera del buscador.
 document.addEventListener("click", (evento) => {
     const grupo = document.getElementById("nm-grupo-medicamentos");
     if (grupo && !grupo.contains(evento.target)) {
@@ -342,7 +311,6 @@ document.getElementById("nm-agregar-medicamento").addEventListener("click", () =
     });
     pintar_tabla_tratamientos();
 
-    // Limpia el buscador y los campos para poder agregar el siguiente.
     medicamento_elegido = null;
     document.getElementById("nm-buscar-medicamento").value = "";
     document.getElementById("nm-dosis").value = "";
@@ -365,16 +333,6 @@ document.getElementById("cancelar").addEventListener("click", () => {
     window.location.href = "../consulta-externa/registrar.html";
 });
 
-/**
- * Guarda lo narrativo en Notas_Medicas y el tratamiento capturado (si lo
- * hay) en Nota_Medica_Tratamientos -- reemplaza por completo el tratamiento
- * anterior de esta nota, igual que hace NotaMedicaService.guardar().
- *
- * TODO: todavía falta el endpoint que, además de guardar, genere el
- * XLSX/PDF de la nota médica (GET/POST /api/modules/nota-medica/generar)
- * tomando este mismo objeto + nota_medica.config.js, igual que ya existe
- * para consulta-externa. Por ahora este botón solo persiste la nota.
- */
 document.getElementById("generar-nota").addEventListener("click", async () => {
     const boton = document.getElementById("generar-nota");
     boton.disabled = true;

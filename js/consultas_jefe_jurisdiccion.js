@@ -77,9 +77,6 @@ function manejar_click_selector_modulo(evento) {
         .forEach((el) => el.classList.toggle("active", el === enlace));
 
     actualizar_columna_nota_medica();
-
-    // Al cambiar de módulo se limpia la tabla hasta que vuelvan a buscar;
-    // los filtros de fecha/médico se conservan tal cual estén.
     obtener_cuerpo_tabla().replaceChildren();
     paginador.actualizar(0, 1, LIMITE_POR_PAGINA);
 }
@@ -196,8 +193,6 @@ async function buscar_historial(modulo, pagina = 1) {
     }
 }
 
-// ======================= RENDER DE LA TABLA =======================
-
 function obtener_cuerpo_tabla() {
     return document.getElementById("cuerpo-tabla-historial");
 }
@@ -297,9 +292,6 @@ function construir_fila(registro) {
     if (MODULOS_CON_NOTA_MEDICA.includes(modulo_actual)) {
         fila.appendChild(construir_celda_nota_medica(registro));
     } else {
-        // Detecciones no tiene Nota Médica; se agrega una celda vacía para
-        // no romper el conteo de columnas (la columna está oculta, pero
-        // la fila debe mantener el mismo número de <td> que <th>).
         const celda_vacia = document.createElement("td");
         celda_vacia.style.display = "none";
         fila.appendChild(celda_vacia);

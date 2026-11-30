@@ -189,8 +189,6 @@ async function buscar_historial(modulo, pagina = 1) {
     }
 }
 
-// ======================= RENDER DE LA TABLA =======================
-
 function obtener_cuerpo_tabla() {
     return document.getElementById("cuerpo-tabla-historial");
 }
@@ -209,8 +207,6 @@ function construir_boton_exportar(registro, tipo_salida, texto, etiqueta, format
     boton.dataset.idConsulta = registro.id_consulta;
     boton.dataset.tipoSalida = tipo_salida;
     if (formato) boton.dataset.formato = formato;
-    // Para armar el nombre de descarga en el cliente:
-    // Apellido_Paterno_Apellido_Materno_Modulo_FechaConsulta.
     boton.dataset.apellidoPaterno = registro.apellido_paterno || "";
     boton.dataset.apellidoMaterno = registro.apellido_materno || "";
     boton.dataset.fecha = registro.fecha || "";

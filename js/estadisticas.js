@@ -10,7 +10,6 @@ const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
 const BASE_API = "http://localhost:3000/api";
 const URL_ESTADISTICAS = `${BASE_API}/modules/estadisticas`;
 
-// Paleta institucional.
 const PALETA = [
     "#104787", "#1a5fa6", "#3366ff", "#17a2b8", "#3bb001",
     "#ffc107", "#fd7e14", "#dc3545", "#6f42c1", "#f10075"
@@ -21,11 +20,8 @@ const MESES_ES = [
     "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
 ];
 
-// Cuántos meses hacia atrás mostrar en el selector (incluyendo el actual).
 const MESES_A_MOSTRAR = 12;
 
-// Instancias de Chart.js ya creadas, para destruirlas antes de volver a
-// dibujar (si no, Chart.js va apilando canvases fantasma al re-consultar).
 const graficas = {};
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -84,8 +80,6 @@ function formatear_fecha_input(fecha) {
     return `${anio}-${mes}-${dia}`;
 }
 
-// Llena el <select id="filtro-mes"> con los últimos MESES_A_MOSTRAR meses,
-// el actual primero y con la etiqueta "Mes actual (...)".
 function generar_opciones_mes() {
     const select = document.getElementById("filtro-mes");
     select.innerHTML = "";
@@ -109,9 +103,6 @@ function generar_opciones_mes() {
     select.value = formatear_mes_input(hoy);
 }
 
-// A partir de "YYYY-MM" calcula el rango real a consultar:
-// - Si es el mes en curso: del día 1 hasta HOY (se va actualizando día con día).
-// - Si ya es un mes anterior: del día 1 al último día de ese mes (ya finalizó).
 function obtener_rango_mes(valor_mes) {
     const [anio, mes] = valor_mes.split("-").map(Number);
     const hoy = new Date();
@@ -157,7 +148,6 @@ async function obtener(ruta, parametros) {
     }
 
     const cuerpo = await respuesta.json();
-    // El controller envuelve la respuesta como { success, data }.
     return cuerpo.data;
 }
 
@@ -233,9 +223,6 @@ async function consultar_estadisticas() {
     }
 }
 
-// ======================= EXPORTAR =======================
-
-/** Nombre de archivo sugerido (sin extensión), p. ej. "Estadisticas_SIGSS_2026-11". */
 function armar_nombre_archivo(valor_mes) {
     return `Estadisticas_SIGSS_${valor_mes}`;
 }
@@ -326,8 +313,6 @@ async function exportar_estadisticas(tipo_salida) {
     }
 }
 
-// ======================= GRÁFICAS =======================
-
 function pintar_grafica(id_canvas, configuracion) {
     const canvas = document.getElementById(id_canvas);
     if (!canvas) return;
@@ -336,10 +321,6 @@ function pintar_grafica(id_canvas, configuracion) {
         graficas[id_canvas].destroy();
     }
 
-    // responsive + maintainAspectRatio:false es obligatorio para que el
-    // canvas llene exactamente el alto fijo de .hc-grafica-wrapper; si no,
-    // Chart.js intenta mantener su proporción por defecto (2:1) y la
-    // gráfica termina más alta de lo que cabe, recortada por el overflow.
     configuracion.options = {
         responsive: true,
         maintainAspectRatio: false,

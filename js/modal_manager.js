@@ -1,5 +1,3 @@
-/* ========================================================= ADMINISTRADOR DE MODALES GENÉRICO - SIGSS | Dependencias: jQuery + Bootstrap 4 ========================================================= */
-
 window.modal_manager = {
     configuracion: {},
     alEnviar: null,
@@ -278,11 +276,6 @@ window.modal_manager = {
         }
     }
 };
-
-
-// =========================================================
-// EVENTO DE ENVÍO DEL FORMULARIO GENÉRICO
-// =========================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     const formulario = document.getElementById('form_modal_generico');

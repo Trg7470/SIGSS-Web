@@ -162,6 +162,7 @@ function seleccionar_paciente(usuario) {
                     headers: {
                         "Content-Type": "application/json"
                     },
+                    credentials: "include",
                     body: JSON.stringify({
                         criterios: {
                             Curp: curp || null,
@@ -253,7 +254,8 @@ function configurar_busqueda_diagnosticos(id) {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/api/catalogos/diagnosticos/buscar?nombre=${encodeURIComponent(nombre)}`
+                `http://localhost:3000/api/catalogos/diagnosticos/buscar?nombre=${encodeURIComponent(nombre)}`,
+                { credentials: "include" }
             );
 
             const data = await response.json();
@@ -474,7 +476,9 @@ async function cargar_datos() {
         document.getElementById("curp-paciente").value = Paciente.Curp;
         document.getElementById("nombre-paciente").value = `${Paciente.Nombre} ${Paciente.Apellido_Paterno} ${Paciente.Apellido_Materno}`.trim();
 
-        const response = await fetch("http://localhost:3000/api/catalogos/");
+        const response = await fetch("http://localhost:3000/api/catalogos/", {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             const mensaje = await obtener_mensaje_error(response, "No fue posible obtener la lista de catálogos.");
@@ -490,7 +494,9 @@ async function cargar_datos() {
         const result = await response.json();
         const catalogos = result.catalogos;
 
-        const response_j = await fetch("http://localhost:3000/api/data/catalogos.json");
+        const response_j = await fetch("http://localhost:3000/api/data/catalogos.json", {
+            credentials: "include"
+        });
 
         if (!response_j.ok) {
             const mensaje = await obtener_mensaje_error(response_j, "No fue posible cargar los catálogos estáticos.");
@@ -692,6 +698,7 @@ async function registrar_consulta() {
             headers: {
                 "Content-Type": "application/json"
             },
+            credentials: "include",
             body: JSON.stringify(data)
         });
 

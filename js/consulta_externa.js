@@ -406,7 +406,6 @@ function autorellenar_campos() {
     campo_clave.disabled = true;
 }
 
-// Nueva lógica: valida la edad antes de registrar la consulta.
 function validar_edad() {
     const campo_edad = document.getElementById("edad");
     const campo_clave = document.getElementById("clave-edad");
@@ -433,10 +432,6 @@ function validar_edad() {
 
             return true;
         }
-
-        // La CURP no permite calcular la edad (genérica, extranjera, fecha
-        // de consulta anterior al nacimiento, etc.): se permite capturarla
-        // a mano en vez de bloquear el registro.
     }
 
     const edad = campo_edad.value.trim();
