@@ -19,6 +19,14 @@ let tratamientos = [];
 let medicamento_elegido = null;
 let temporizador_busqueda = null;
 
+/** Hora actual del sistema en formato "HH:mm", para el campo nm-hora. */
+function hora_actual() {
+    const ahora = new Date();
+    const horas = String(ahora.getHours()).padStart(2, "0");
+    const minutos = String(ahora.getMinutes()).padStart(2, "0");
+    return `${horas}:${minutos}`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     if (!Usuario) {
         mostrarPopup({
@@ -128,7 +136,13 @@ function llenar_formulario(sexo_nombre, clave_edad_nombre) {
     asignar("nm-expediente", n.expediente);
     asignar("nm-folio-receta", n.folio_receta);
     asignar("nm-fecha", formatear_fecha_legible(n.fecha));
-    asignar("nm-hora", formatear_hora_input(n.hora));
+
+    // La hora ya no la captura el médico: se autocompleta y se mantiene
+    // de solo lectura, actualizándose al momento real de guardar la nota.
+    asignar("nm-hora", hora_actual());
+    const campo_hora = document.getElementById("nm-hora");
+    if (campo_hora) campo_hora.readOnly = true;
+
     asignar("nm-proxima-cita", formatear_fecha_input(n.fecha_proxima_cita));
 
     asignar("nm-paciente", n.nombre);
@@ -344,8 +358,13 @@ document.getElementById("generar-nota").addEventListener("click", async () => {
         boton: false
     });
 
+    // Hora real de guardado, no la que haya quedado mostrada en el campo
+    // (que es de solo lectura y pudo haberse puesto al abrir la pantalla).
+    const hora_guardado = hora_actual();
+    asignar("nm-hora", hora_guardado);
+
     const datos = {
-        hora_consulta: document.getElementById("nm-hora").value || null,
+        hora_consulta: hora_guardado,
         motivo_consulta: document.getElementById("nm-motivo-consulta").value || null,
         padecimiento_actual: document.getElementById("nm-padecimiento-actual").value || null,
         exploracion_fisica: document.getElementById("nm-exploracion-fisica").value || null,

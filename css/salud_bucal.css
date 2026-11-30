@@ -362,6 +362,15 @@ body {
   background: var(--sigss-primary);
 }
 
+/* ---------- Texto descriptivo entre el título y el cuerpo ----------
+   (ej. "Completa los datos de destino..." en Referencias / Teleconsulta):
+   queda como hijo directo de .card, fuera del .card-body, así que no
+   hereda su padding de 24px; sin esto se ve pegado al título y al borde. */
+.sigss-formulario > .card > p.text-muted.small {
+  margin: 0;
+  padding: 14px 24px 0;
+}
+
 /* ---------- Cuerpo de cada sección ---------- */
 
 .sigss-formulario > .card > .card-body {
@@ -749,6 +758,10 @@ body {
 
   .sigss-formulario > .card > .card-title {
     padding: 17px 18px;
+  }
+
+  .sigss-formulario > .card > p.text-muted.small {
+    padding: 10px 18px 0;
   }
 
   .sigss-formulario > .card > .card-body {

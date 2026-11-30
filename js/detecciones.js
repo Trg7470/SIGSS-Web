@@ -748,7 +748,6 @@ async function registrar_consulta() {
             Cat_Derechohabiencia_Id_Cat_Derechohabiencia: verificar_nulo("derechohabiencia"),
             Edad: document.getElementById("edad").value,
             Clave_Edad: verificar_nulo("clave-edad"),
-            Folio_Receta: verificar_nulo("folio-receta"),
             Primera_Vez_Anio_Cobertura: verificar_nulo("primera-vez-anio"),
         },
         mediciones: {
