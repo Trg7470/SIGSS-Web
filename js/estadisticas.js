@@ -40,6 +40,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
+    document.getElementById("titulo-bienvenida").textContent = `Reporte de Estadísticas`;
+    document.getElementById("descripcion-bienvenida").textContent = `Módulo de generación de estadísticas del sistema.`;
+
     generar_opciones_mes();
 
     document.getElementById("form-filtros-estadisticas")
@@ -237,22 +240,12 @@ function armar_nombre_archivo(valor_mes) {
     return `Estadisticas_SIGSS_${valor_mes}`;
 }
 
-/** Extrae el nombre de archivo del encabezado Content-Disposition. */
-function extraer_nombre_archivo(content_disposition, nombre_respaldo) {
-    if (content_disposition) {
-        const coincidencia = /filename\*?=(?:UTF-8''|")?([^";]+)"?/i.exec(content_disposition);
-        if (coincidencia && coincidencia[1]) {
-            try {
-                return decodeURIComponent(coincidencia[1]);
-            } catch {
-                return coincidencia[1];
-            }
-        }
-    }
-    return nombre_respaldo;
+function extraer_nombre_archivo(encabezado_disposicion) {
+    if (!encabezado_disposicion) return null;
+    const coincidencia = /filename="?([^";]+)"?/.exec(encabezado_disposicion);
+    return coincidencia ? coincidencia[1] : null;
 }
 
-/** Dispara la descarga de un Blob con el nombre indicado. */
 function descargar_blob(blob, nombre_archivo) {
     const url = URL.createObjectURL(blob);
     const enlace = document.createElement("a");
@@ -279,7 +272,7 @@ async function exportar_estadisticas(tipo_salida) {
     }
 
     const { fecha_inicial, fecha_final } = obtener_rango_mes(valor_mes);
-    const nombre_archivo = armar_nombre_archivo(valor_mes);
+    const nombre_archivo_solicitado = armar_nombre_archivo(valor_mes);
 
     mostrarPopup({
         tipo: "carga",
@@ -294,7 +287,7 @@ async function exportar_estadisticas(tipo_salida) {
             fecha_final,
             limite,
             tipo_salida,
-            nombre_archivo
+            nombre_archivo: nombre_archivo_solicitado
         });
 
         const respuesta = await fetch(`${URL_ESTADISTICAS}/exportar?${parametros.toString()}`, {
@@ -307,13 +300,19 @@ async function exportar_estadisticas(tipo_salida) {
         }
 
         const blob = await respuesta.blob();
-        const nombre_descarga = extraer_nombre_archivo(
-            respuesta.headers.get("Content-Disposition"),
-            `${nombre_archivo}.${tipo_salida}`
-        );
+        const extension = tipo_salida === "pdf" ? "pdf" : "xlsx";
+        const nombre_archivo =
+            extraer_nombre_archivo(respuesta.headers.get("Content-Disposition")) ||
+            `${nombre_archivo_solicitado}.${extension}`;
 
-        descargar_blob(blob, nombre_descarga);
-        cerrarPopup();
+        descargar_blob(blob, nombre_archivo);
+
+        mostrarPopup({
+            tipo: "exito",
+            titulo: "Reporte generado",
+            mensaje: `El archivo ${tipo_salida === "pdf" ? "PDF" : "Excel"} se descargó correctamente.`,
+            boton: true
+        });
     } catch (error) {
         console.error("Error al exportar las estadísticas:", error);
         mostrarPopup({

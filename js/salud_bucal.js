@@ -1,4 +1,10 @@
-import { llenar_select, verificar_nulo } from "./utils.js";
+import {
+    llenar_select,
+    verificar_nulo,
+    obtener_mensaje_error,
+    es_error_de_red,
+    MENSAJE_SIN_CONEXION
+} from "./utils.js";
 
 let Usuario = null;
 
@@ -11,18 +17,9 @@ const API = "http://localhost:3000";
 let catalogosCargados = false;
 let Paciente;
 
-// Se activa en cuanto el usuario edita algo del formulario (no se activa
-// con los autollenados por JS de cargar_datos/el modal de búsqueda, ya que
-// asignar .value por código no dispara "input"/"change"). Sirve para saber
-// si de verdad hay información capturada antes de advertir al salir.
 let formulario_modificado = false;
 
-// Servicios correspondientes a Salud Bucal.
 const SERVICIOS_SALUD_BUCAL = [10, 11, 12, 31, 70];
-
-/* =========================================================
-   1. INICIALIZACIÓN
-   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -51,12 +48,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     seleccionar_paciente();
 });
 
-/* =========================================================
-   CONFIRMAR SALIDA DEL FORMULARIO (MENÚ DE NAVEGACIÓN)
-   ========================================================= */
-
-// Marca el formulario como modificado con cualquier edición real del
-// usuario dentro de #contenedor-modulos (inputs, selects, checkboxes).
 function configurar_deteccion_cambios() {
 
     const contenedor = document.getElementById("contenedor-modulos");
@@ -69,11 +60,6 @@ function configurar_deteccion_cambios() {
     contenedor.addEventListener("change", marcar);
 }
 
-// El logotipo (que funciona como "Inicio") y los enlaces del menú principal
-// (#menu-principal, armado por dashboard.js con los módulos) llevan al
-// usuario fuera de este formulario. Si ya capturó algo, se le avisa que no
-// se puede deshacer antes de dejarlo salir. El resto del header (perfil,
-// cerrar sesión, botón de menú móvil) no se toca, no se pidió.
 function configurar_confirmacion_salida() {
 
     document.addEventListener("click", async evento => {
@@ -104,15 +90,6 @@ function configurar_confirmacion_salida() {
     });
 }
 
-/* =========================================================
-   CANCELAR BÚSQUEDA DE PACIENTE (MODAL)
-   ========================================================= */
-
-// Esta página solo usa el modal_generico para la búsqueda de paciente, así
-// que aquí es seguro interceptar el botón "Cancelar" del pie para pedir
-// confirmación antes de cerrarlo. La "x" del encabezado, ESC y el clic en
-// el fondo oscuro se dejan con su comportamiento normal (cierran el modal
-// sin pedir nada), solo el botón "Cancelar" lleva la confirmación + redirección.
 function configurar_cancelar_busqueda_paciente() {
 
     const boton_cancelar = document.querySelector(
@@ -144,10 +121,6 @@ function configurar_cancelar_busqueda_paciente() {
             "../../dashboard/dashboard.html";
     });
 }
-
-/* =========================================================
-   2. BÚSQUEDA DE PACIENTES
-   ========================================================= */
 
 function seleccionar_paciente() {
 
@@ -233,6 +206,7 @@ function seleccionar_paciente() {
                         headers: {
                             "Content-Type": "application/json"
                         },
+                        credentials: "include",
                         body: JSON.stringify({
                             criterios: {
                                 Curp: curp || null,
@@ -277,9 +251,6 @@ function seleccionar_paciente() {
                     );
                 }
 
-                // Se rellena el propio modal con los datos encontrados
-                // (nombre, apellidos y CURP) antes de avisar, para que se
-                // vea que el paciente corresponde a lo que se buscó.
                 window.modal_manager.establecer_valor(
                     "paciente_curp", Paciente.Curp
                 );
@@ -331,15 +302,6 @@ function seleccionar_paciente() {
     });
 }
 
-/* =========================================================
-   3. BÚSQUEDA DE DIAGNÓSTICOS CIE-10
-   ========================================================= */
-
-// El checkbox "Diagnóstico de primera vez" (B y C) solo tiene sentido si
-// ya hay un diagnóstico capturado; si no lo hay (o se borra), se deshabilita
-// y se desmarca para no dejar marcado "primera vez" sin diagnóstico. No
-// existe para el diagnóstico A (no tiene ese checkbox), por eso se busca
-// con optional chaining y no hace nada si no lo encuentra.
 function sincronizar_primera_vez(id) {
 
     const hidden = document.getElementById(`${id}-id`);
@@ -359,9 +321,6 @@ function sincronizar_primera_vez(id) {
     }
 }
 
-// "Folio de la Receta" solo es obligatorio si se marca Farmacoterapia
-// (ver validar_consulta). Aquí nada más se refleja visualmente esa regla:
-// borde rojo si falta y placeholder avisando que es obligatorio.
 function actualizar_folio_receta_requerido() {
 
     const checkbox = document.getElementById("cur-farmacoterapia");
@@ -414,7 +373,8 @@ function configurar_busqueda_diagnosticos(id) {
             const response = await fetch(
                 `${API}/api/catalogos/diagnosticos/buscar?nombre=${
                     encodeURIComponent(nombre + "%")
-                }`
+                }`,
+                { credentials: "include" }
             );
 
             const data = await response.json();
@@ -486,10 +446,6 @@ function configurar_busqueda_diagnosticos(id) {
         }
     });
 }
-
-/* =========================================================
-   4. CÁLCULO DE EDAD
-   ========================================================= */
 
 function obtener_fecha_nacimiento_curp(curp) {
 
@@ -756,13 +712,6 @@ function edad_en_anios() {
     return null;
 }
 
-/* =========================================================
-   5. UTILIDADES
-   ========================================================= */
-
-// Resalta en rojo el campo que falló la validación y hace scroll hasta él
-// (con el formulario tan largo, el popup dice qué falta pero no dónde
-// está). El resaltado se quita solo en cuanto el usuario lo toca.
 function resaltar_campo(id) {
 
     const campo = document.getElementById(id);
@@ -813,10 +762,6 @@ const CAMPOS_CONTADOR = () => [
         "[data-contador]"
     )
 ];
-
-/* =========================================================
-   6. VALIDACIONES
-   ========================================================= */
 
 function validar_contadores() {
 
@@ -983,10 +928,6 @@ function validar_consulta() {
     return validar_contadores();
 }
 
-/* =========================================================
-   7. CARGA DE DATOS Y CATÁLOGOS
-   ========================================================= */
-
 async function cargar_datos() {
 
     try {
@@ -1053,7 +994,8 @@ async function cargar_datos() {
         }
 
         const response = await fetch(
-            `${API}/api/catalogos/`
+            `${API}/api/catalogos/`,
+            { credentials: "include" }
         );
 
         if (!response.ok) {
@@ -1073,7 +1015,8 @@ async function cargar_datos() {
             await response.json();
 
         const response_j = await fetch(
-            `${API}/api/data/catalogos.json`
+            `${API}/api/data/catalogos.json`,
+            { credentials: "include" }
         );
 
         if (!response_j.ok) {
@@ -1091,7 +1034,6 @@ async function cargar_datos() {
         const placeholder =
             "Selecciona una opción";
 
-        // Servicios de Salud Bucal.
         const servicios_bucal = (
             catalogos.servicios || []
         ).filter(
@@ -1147,7 +1089,6 @@ async function cargar_datos() {
             true
         );
 
-        // Discapacidades.
         const discapacidades =
             catalogos.discapacidades || [];
 
@@ -1193,11 +1134,6 @@ async function cargar_datos() {
             true
         );
 
-        // Diagnósticos.
-        // El instructivo de esta hoja (SINBA-SIS-02-P) no trae campo de
-        // Medicina Tradicional Indígena ni de Confirmación Diagnóstica,
-        // por eso aquí solo se configura la búsqueda de CIE-10 (a
-        // diferencia de Consulta Externa, que sí los usa).
         ["a", "b", "c"].forEach(letra => {
 
             configurar_busqueda_diagnosticos(
@@ -1205,7 +1141,6 @@ async function cargar_datos() {
             );
         });
 
-        // Promoción de la salud.
         llenar_select(
             "esquema-vacunacion",
             catalogos_json.esquema_vacunacion,
@@ -1215,9 +1150,6 @@ async function cargar_datos() {
             true
         );
 
-        // Referencias.
-        // BC de la hoja diaria es solo "¿Fue referido?" (Si/No), derivado
-        // de si se capturó Nivel; esta hoja no usa el motivo del referido.
         llenar_select(
             "nivel",
             catalogos.referido_nivel,
@@ -1227,13 +1159,6 @@ async function cargar_datos() {
             true
         );
 
-        // "Especialidad" (pregunta 8) no es una elección aparte: según el
-        // instructivo de la hoja diaria, 8. ESPECIALIDAD = SERVICIO, o sea
-        // que siempre debe traer el mismo servicio ya elegido en el campo
-        // "servicio". Se llena con el mismo catálogo filtrado (servicios_bucal)
-        // para que comparta los mismos Id_Cat_Servicios como opciones, pero
-        // queda deshabilitado y su valor se sincroniza solo (ver
-        // actualizar_condicionales).
         llenar_select(
             "especialidad",
             servicios_bucal,
@@ -1243,7 +1168,6 @@ async function cargar_datos() {
             true
         );
 
-        // Teleconsulta.
         const teleconsulta =
             catalogos.teleconsulta_interpretacion || [];
 
@@ -1300,19 +1224,10 @@ async function cargar_datos() {
     }
 }
 
-/* =========================================================
-   8. REGISTRO DE LA CONSULTA
-   ========================================================= */
-
 async function registrar_consulta() {
 
     if (!validar_consulta()) return;
 
-    // El instructivo de esta hoja (SINBA-SIS-02-P) no usa Medicina
-    // Tradicional Indígena ni Confirmación Diagnóstica, por eso aquí no
-    // se capturan; se mandan como null porque Consulta_Diagnosticos
-    // (modelo compartido con otros módulos) siempre espera ambas
-    // columnas en el INSERT.
     const diagnostico = letra => ({
 
         Cat_Diagnosticos_Id_Cat_Diagnosticos:
@@ -1338,10 +1253,6 @@ async function registrar_consulta() {
             Id_Usuario: Usuario.Id_Usuario
         },
 
-        /* -----------------------------------------
-           PACIENTE
-           ----------------------------------------- */
-
         paciente: {
 
             Sexo:
@@ -1356,10 +1267,6 @@ async function registrar_consulta() {
             Es_Migrante:
                 verificar_nulo("migrante")
         },
-
-        /* -----------------------------------------
-           CONSULTA
-           ----------------------------------------- */
 
         consultas: {
 
@@ -1386,9 +1293,6 @@ async function registrar_consulta() {
             Cat_Referido_Nivel_Id_Cat_Referido_Nivel:
                 verificar_nulo("nivel"),
 
-            // Esta hoja no captura motivo de referido; se manda null
-            // porque Consultas (modelo compartido con otros módulos)
-            // siempre espera esta columna en el INSERT.
             Cat_Referido_Motivo_Id_Cat_Referido_Motivo: null,
 
             Cat_Derechohabiencia_Id_Cat_Derechohabiencia:
@@ -1419,10 +1323,6 @@ async function registrar_consulta() {
                     "fecha-proxima-consulta"
                 )
         },
-
-        /* -----------------------------------------
-           MEDICIONES
-           ----------------------------------------- */
 
         mediciones: {
 
@@ -1474,10 +1374,6 @@ async function registrar_consulta() {
                 )
         },
 
-        /* -----------------------------------------
-           DISCAPACIDAD
-           ----------------------------------------- */
-
         discapacidad: {
 
             discapacidad: {
@@ -1502,20 +1398,12 @@ async function registrar_consulta() {
             }
         },
 
-        /* -----------------------------------------
-           DIAGNÓSTICOS
-           ----------------------------------------- */
-
         diagnosticos: ["a", "b", "c"]
             .map(diagnostico)
             .filter(
                 d =>
                     d.Cat_Diagnosticos_Id_Cat_Diagnosticos != null
             ),
-
-        /* -----------------------------------------
-           ATENCIÓN PREVENTIVA
-           ----------------------------------------- */
 
         atencion_preventiva: {
 
@@ -1554,10 +1442,6 @@ async function registrar_consulta() {
             Sellado_Fosetas_Fisuras:
                 leer_contador("prev-sellado")
         },
-
-        /* -----------------------------------------
-           ATENCIÓN CURATIVA
-           ----------------------------------------- */
 
         atencion_curativa: {
 
@@ -1609,10 +1493,6 @@ async function registrar_consulta() {
                 )
         },
 
-        /* -----------------------------------------
-           SALUD BUCAL
-           ----------------------------------------- */
-
         salud_bucal: {
 
             Radiografias:
@@ -1629,10 +1509,6 @@ async function registrar_consulta() {
                 )
         },
 
-        /* -----------------------------------------
-           PROMOCIÓN DE LA SALUD
-           ----------------------------------------- */
-
         promocion_salud: {
 
             Consulta_Integrada_Linea_Vida:
@@ -1648,10 +1524,6 @@ async function registrar_consulta() {
                     "esquema-vacunacion"
                 )
         },
-
-        /* -----------------------------------------
-           TELECONSULTA
-           ----------------------------------------- */
 
         teleconsulta: {
 
@@ -1682,6 +1554,7 @@ async function registrar_consulta() {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify(data)
             }
         );
@@ -1720,10 +1593,6 @@ async function registrar_consulta() {
     }
 }
 
-/* =========================================================
-   9. LIMPIAR FORMULARIO
-   ========================================================= */
-
 function limpiar_formulario() {
 
     const contenedor =
@@ -1757,9 +1626,6 @@ function limpiar_formulario() {
         lista.style.display = "none";
     });
 
-    // Al limpiar también se borran los diagnósticos (el value="" de arriba
-    // ya incluye los hidden -id), así que "primera vez" de B y C debe
-    // volver a quedar deshabilitado.
     ["diagnostico-b-cie10", "diagnostico-c-cie10"].forEach(
         sincronizar_primera_vez
     );
@@ -1769,10 +1635,6 @@ function limpiar_formulario() {
     actualizar_edad();
     actualizar_condicionales();
 }
-
-/* =========================================================
-   10. CAMPOS CONDICIONALES
-   ========================================================= */
 
 function configurar_interacciones() {
 
@@ -1805,7 +1667,6 @@ function configurar_interacciones() {
 
 function actualizar_condicionales() {
 
-    // Discapacidad.
     const primera =
         document.getElementById(
             "primera-vez-anio"
@@ -1829,11 +1690,6 @@ function actualizar_condicionales() {
         }
     });
 
-    // Referencias: "Especialidad" (pregunta 8) siempre es igual al
-    // "Servicio" ya elegido de forma obligatoria en el formulario (8.
-    // ESPECIALIDAD = SERVICIO, según el instructivo). No es una elección
-    // aparte para el usuario: se sincroniza sola con el servicio elegido y
-    // queda siempre deshabilitada, solo se muestra cuando hay "Referido a".
     const nivel =
         document.getElementById("nivel");
 
@@ -1853,7 +1709,6 @@ function actualizar_condicionales() {
         especialidad.disabled = true;
     }
 
-    // Teleconsulta.
     const tele = [
         "Teleconsulta",
         "interpretacion-diagnostica",
@@ -1884,10 +1739,6 @@ function actualizar_condicionales() {
         }
     }
 }
-
-/* =========================================================
-   11. EVENTOS
-   ========================================================= */
 
 document.getElementById(
     "fecha-atencion"
