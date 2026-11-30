@@ -55,6 +55,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await cargar_catalogo_tipo_personal();
 
+document.getElementById("titulo-bienvenida").textContent = `Usuarios del sistema`;
+document.getElementById("descripcion-bienvenida").textContent = "Modulo de administración de usuarios del sistema.";
+
     listar_usuarios(1);
 });
 
