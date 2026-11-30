@@ -423,7 +423,7 @@ button.close {
   border-width: 1px;
   background-color: transparent;
 }
-[class*=btn-outline-]:hover, [class*=btn-outline-]:focus {
+[class*=btn-outline-]:hover {
   color: #fff;
 }
 .dropdown-menu {

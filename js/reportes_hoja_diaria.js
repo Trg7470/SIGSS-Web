@@ -18,8 +18,6 @@ const NOMBRES_MODULO = {
     "detecciones": "Detecciones"
 };
 
-// Personal administrativo y Jefe de Jurisdicción eligen de qué médico
-// quieren el reporte. Un Médico nunca elige: siempre se usa su propio CURP.
 const ROLES_CON_FILTRO_MEDICO = ["Personal administrativo", "Jefe de Jurisdicción"];
 
 const Usuario = JSON.parse(sessionStorage.getItem("usuario"));
@@ -52,7 +50,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (mostrar_filtro_medico) {
         await cargar_medicos();
     } else if (Usuario.Rol === "Médico") {
-        // El médico solo ve/genera sus propias consultas, sin selector.
         prestador_fijo = Usuario.Curp || "";
     }
 
@@ -74,7 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function cargar_medicos() {
     try {
-        const respuesta = await fetch(URL_PRESTADORES);
+        const respuesta = await fetch(URL_PRESTADORES, { credentials: "include" });
         if (!respuesta.ok) return;
 
         const prestadores = await respuesta.json();
@@ -135,7 +132,9 @@ async function manejar_envio_filtros(evento) {
         });
         if (medico) parametros.set("prestador", medico);
 
-        const respuesta = await fetch(`${URL_MODULOS}/${modulo}/historial?${parametros.toString()}`);
+        const respuesta = await fetch(`${URL_MODULOS}/${modulo}/historial?${parametros.toString()}`, {
+            credentials: "include"
+        });
 
         if (!respuesta.ok) {
             const mensaje = await obtener_mensaje_error(respuesta, mensaje_por_estado(respuesta.status));
@@ -261,7 +260,9 @@ async function generar_documento(tipo_salida) {
         });
         if (prestador_consultado) parametros.set("prestador", prestador_consultado);
 
-        const respuesta_documento = await fetch(`${URL_DOCUMENTOS}/exportar?${parametros.toString()}`);
+        const respuesta_documento = await fetch(`${URL_DOCUMENTOS}/exportar?${parametros.toString()}`, {
+            credentials: "include"
+        });
 
         if (!respuesta_documento.ok) {
             const mensaje = await obtener_mensaje_error(respuesta_documento, mensaje_por_estado(respuesta_documento.status));
